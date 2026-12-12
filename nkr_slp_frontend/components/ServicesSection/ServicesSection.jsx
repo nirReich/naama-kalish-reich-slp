@@ -4,9 +4,10 @@ import RecordVoiceOverIcon from '@mui/icons-material/RecordVoiceOver';
 import GraphicEqIcon from '@mui/icons-material/GraphicEq';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faFaceGrinTongue } from '@fortawesome/free-regular-svg-icons';
-import SectionKicker from '../SectionKicker/SectionKicker';
 import ServiceCard from '../ServiceCard/ServiceCard';
 import styles from './ServicesSection.module.css';
+import useReveal from '../Reveal/useReveal';
+import revealStyles from '../Reveal/Reveal.module.css';
 
 const services = [
   { id: 'language', icon: <QuestionAnswerIcon /> },
@@ -16,10 +17,12 @@ const services = [
 ];
 
 export default function ServicesSection({ t }) {
-  return <Box component="section" className={styles.section} id="services"><Container maxWidth={false} disableGutters>
-    <SectionKicker number="02" label={t('sections.services')} />
+  const { ref, isVisible, reveal } = useReveal();
+  const motionClass = `${revealStyles.reveal} ${isVisible ? revealStyles.visible : ''}`;
+
+  return <Box ref={ref} onFocusCapture={reveal} component="section" className={`${styles.section} ${motionClass}`} id="services"><Container maxWidth={false} disableGutters>
     <Box className={styles.heading}><Typography component="h2" className={styles.title}>{t('services.title1')}<br /><em>{t('services.titleAccent')}</em></Typography><Typography className={styles.intro}>{t('services.description')}</Typography></Box>
-    <Box className={styles.grid}>{services.map((service) => <ServiceCard key={service.id} icon={service.icon} title={t(`services.${service.id}.title`)} description={t(`services.${service.id}.description`)} href="#contact" />)}</Box>
+    <Box className={styles.grid}>{services.map((service, index) => <ServiceCard key={service.id} revealDelay={index * 90} icon={service.icon} title={t(`services.${service.id}.title`)} description={t(`services.${service.id}.description`)} href="#contact" />)}</Box>
     <Typography className={styles.footnote}>{t('services.note')}</Typography>
   </Container></Box>;
 }
