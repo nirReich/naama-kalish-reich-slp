@@ -12,7 +12,7 @@ export default function ApproachSection({ t }) {
     <Box className={styles.copy}>
       <Typography component="h2" className={styles.title}>{t('approach.title1')}<br />{t('approach.title2')}<br /><em>{t('approach.titleAccent')}</em></Typography>
       <Typography className={styles.description}>{t('approach.description')}</Typography>
-      <Button component="a" href="#contact" className={styles.button}>{t('approach.button')}</Button>
+      <Button component="a" href="/booking" className={styles.button}>{t('approach.button')}</Button>
       <span className={styles.deco} aria-hidden="true">נ</span>
     </Box>
   </Box>;

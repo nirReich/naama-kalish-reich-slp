@@ -11,6 +11,7 @@ import ServicesSection from '../components/ServicesSection/ServicesSection';
 import ApproachSection from '../components/ApproachSection/ApproachSection';
 import ContactSection from '../components/ContactSection/ContactSection';
 import SiteFooter from '../components/SiteFooter/SiteFooter';
+import DeveloperBadge from '../components/DeveloperBadge/DeveloperBadge';
 
 export default function HomePage() {
   const { t, i18n } = useTranslation();
@@ -48,6 +49,7 @@ export default function HomePage() {
         <ContactSection t={t} />
       </Box>
       <SiteFooter t={t} />
+      <DeveloperBadge />
     </Box>
   );
 }

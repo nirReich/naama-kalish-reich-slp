@@ -11,6 +11,8 @@ npm run dev
 
 Open `http://localhost:3000`. Hebrew is the default language. Use the `EN` / `עב` control to switch languages; the selection is saved in the browser and the page direction changes with it.
 
+The appointment page is available at `/booking`. It reads availability from the NestJS backend and submits booking requests to it. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_API_BASE_URL` to the deployed backend API URL when it is not running at `http://localhost:3001/api/v1`.
+
 ## Content
 
 - Translation copy lives in `messages/he.json` and `messages/en.json` and is rendered with `t()` from `react-i18next`.

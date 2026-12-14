@@ -1,0 +1,36 @@
+.site{min-height:100vh;display:flex;flex-direction:column;background:var(--paper)}
+.main{flex:1;padding:74px 8vw 100px}
+.container{max-width:1180px!important;margin:0 auto!important}
+.intro{max-width:720px;margin:0 auto 48px;text-align:center}
+.eyebrow:global(.MuiTypography-root){color:var(--clay);font-size:13px;letter-spacing:.08em;margin-bottom:12px}
+.title:global(.MuiTypography-root){font-size:clamp(38px,5vw,64px);font-weight:400;line-height:1.12;letter-spacing:-.04em;margin:0}
+.description:global(.MuiTypography-root){color:var(--muted);font-size:16px;line-height:1.8;margin-top:16px}
+.duration:global(.MuiTypography-root){color:var(--clay);font-size:13px;margin-top:8px}
+.bookingGrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:32px;align-items:stretch}
+.availability,.form,.success{padding:30px;background:var(--white);border:1px solid var(--line);box-shadow:0 10px 36px #3d302009}
+.rangeHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.formTitle:global(.MuiTypography-root){font-size:21px;font-weight:500;margin:0}
+.rangeButton:global(.MuiButton-root),.secondaryButton:global(.MuiButton-root){border-radius:4px;color:var(--clay);font-size:13px;text-transform:none;white-space:nowrap}
+.dateGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.dateButton:global(.MuiButton-root){min-width:0;min-height:70px;padding:8px 3px;border:1px solid var(--line);border-radius:4px;display:flex;flex-direction:column;gap:5px;color:var(--ink);font-size:12px;text-transform:none;line-height:1.2}
+.dateButton small{font-size:11px;color:var(--clay)}
+.dateButton:global(.Mui-disabled){opacity:.4}
+.dateSelected:global(.MuiButton-root){background:#eee8f6;border-color:#c6b5d9}
+.chooseDate:global(.MuiTypography-root){color:var(--muted);font-size:13px;margin-top:24px;margin-bottom:10px}
+.timeGrid{display:flex;flex-wrap:wrap;gap:8px}
+.timeButton:global(.MuiButton-root){min-width:72px;border:1px solid #d9c8c3;border-radius:4px;color:var(--ink);font-size:14px;text-transform:none}
+.timeSelected:global(.MuiButton-root){background:var(--clay);border-color:var(--clay);color:white}
+.statusText:global(.MuiTypography-root){color:var(--muted);padding:20px 0}
+.form{display:flex;flex-direction:column;gap:18px}
+.selectedTime:global(.MuiTypography-root){padding:12px;background:#eee8f6;color:var(--ink);font-size:14px;border-radius:4px}
+.privacy:global(.MuiTypography-root),.selectSlot:global(.MuiTypography-root){font-size:12px;line-height:1.65;color:var(--muted);margin:0}
+.submitButton:global(.MuiButton-root){min-height:48px;border-radius:4px;background:var(--clay);color:white;font-size:14px;text-transform:none}
+.submitButton:global(.MuiButton-root):hover{background:#925b56}
+.submitButton:global(.Mui-disabled){background:#d9d0cc;color:#fff}
+.success{max-width:680px;margin:0 auto;text-align:center;padding:52px 32px}
+.success .formTitle{font-size:30px;color:var(--clay);margin-bottom:14px}
+.successTime:global(.MuiTypography-root){font-size:18px;margin-top:14px}
+.success .secondaryButton{margin-top:24px}
+.ltr .intro{text-align:left}
+@media(max-width:900px){.main{padding-inline:6vw}.bookingGrid{grid-template-columns:1fr}.intro{margin-bottom:36px}}
+@media(max-width:600px){.main{padding:48px 5vw 72px}.availability,.form,.success{padding:22px 16px}.rangeHeader{align-items:flex-start;flex-direction:column}.dateGrid{grid-template-columns:repeat(4,minmax(0,1fr))}.dateButton:global(.MuiButton-root){min-height:62px}.title:global(.MuiTypography-root){font-size:40px}.description:global(.MuiTypography-root){font-size:14px}}
