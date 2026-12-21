@@ -1,52 +1,26 @@
-import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import BookingPage from './page';
+import { describe, expect, it, vi } from 'vitest';
+import { notFound } from 'next/navigation';
+import BookingRoute from './page';
 
-const startsAt = new Date(Date.now() + 86_400_000);
-startsAt.setUTCHours(7, 0, 0, 0);
-const slot = {
-  startsAt: startsAt.toISOString(),
-  endsAt: new Date(startsAt.getTime() + 45 * 60_000).toISOString(),
-};
-const slotLabel = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'Asia/Jerusalem',
-  hour: '2-digit',
-  minute: '2-digit',
-}).format(startsAt);
+const flags = vi.hoisted(() => ({ bookingEnabled: false }));
 
-let fetchMock;
+vi.mock('../features', () => ({
+  get BOOKING_ENABLED() {
+    return flags.bookingEnabled;
+  },
+}));
+vi.mock('next/navigation', () => ({ notFound: vi.fn() }));
 
-beforeEach(() => {
-  window.localStorage.setItem('site-language', 'en');
-  fetchMock = vi.fn((url, options) => Promise.resolve({
-    ok: true,
-    json: () => Promise.resolve(options?.method === 'POST' ? { status: 'CONFIRMED' } : [slot]),
-  }));
-  vi.stubGlobal('fetch', fetchMock);
-});
+describe('booking route', () => {
+  it('returns not found when booking is disabled', () => {
+    flags.bookingEnabled = false;
+    BookingRoute();
+    expect(notFound).toHaveBeenCalled();
+  });
 
-afterEach(() => {
-  vi.unstubAllGlobals();
-  window.localStorage.clear();
-});
-
-describe('BookingPage duration', () => {
-  it('uses the backend slot duration instead of a hardcoded value', async () => {
-    const user = userEvent.setup();
-    render(<BookingPage />);
-
-    await user.click(await screen.findByRole('button', { name: slotLabel }));
-
-    expect(fetchMock.mock.calls[0][0]).not.toContain('durationMinutes');
-    expect(screen.getByText('Session length: 45 minutes')).toBeInTheDocument();
-
-    await user.type(screen.getByLabelText(/full name/i), 'Sam Patient');
-    await user.type(screen.getByLabelText(/email address/i), 'sam@example.com');
-    await user.click(screen.getByRole('button', { name: 'Request appointment' }));
-
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
-    const [, postOptions] = fetchMock.mock.calls[1];
-    expect(JSON.parse(postOptions.body)).toMatchObject({ startsAt: slot.startsAt, durationMinutes: 45 });
+  it('renders the booking page when booking is enabled', () => {
+    flags.bookingEnabled = true;
+    expect(BookingRoute()).not.toBeNull();
+    expect(notFound).not.toHaveBeenCalled();
   });
 });

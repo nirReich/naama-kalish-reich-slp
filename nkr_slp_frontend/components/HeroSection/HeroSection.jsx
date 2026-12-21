@@ -1,4 +1,5 @@
 import { Box, Button, Link, Typography } from '@mui/material';
+import { BOOKING_ENABLED } from '../../app/features';
 import styles from './HeroSection.module.css';
 
 export default function HeroSection({ t }) {
@@ -8,7 +9,7 @@ export default function HeroSection({ t }) {
         <Typography component="h1" className={styles.title}>{t('hero.title')}<br /><em>{t('hero.titleAccent')}</em></Typography>
         <Typography className={styles.text}>{t('hero.description')}</Typography>
         <Box className={styles.actions}>
-          <Button component="a" href="/booking" className={`${styles.button} ${styles.darkButton}`}>{t('hero.primary')}</Button>
+          <Button component="a" href={BOOKING_ENABLED ? '/booking' : '#contact'} className={`${styles.button} ${styles.darkButton}`}>{t('hero.primary')}</Button>
           <Link href="#services" className={styles.textLink}>{t('hero.secondary')} <span aria-hidden="true">↓</span></Link>
         </Box>
         <Box className={styles.note}><span className={styles.noteMark}>נ׳</span><span>{t('brand')}<br /><small>{t('profession')}</small></span></Box>

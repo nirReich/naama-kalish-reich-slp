@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { AppBar, Box, Button, IconButton, Link, Toolbar } from '@mui/material';
+import { BOOKING_ENABLED } from '../../app/features';
 import styles from './Header.module.css';
 
 export default function Header({ language, onLanguageChange, t, bookingPage = false }) {
@@ -23,7 +24,7 @@ export default function Header({ language, onLanguageChange, t, bookingPage = fa
           <Link href={bookingPage ? '/#services' : '#services'} onClick={closeMenu}>{t('nav.services')}</Link>
           <Link href={bookingPage ? '/#approach' : '#approach'} onClick={closeMenu}>{t('nav.approach')}</Link>
           <Link href={bookingPage ? '/#contact' : '#contact'} className={styles.cta} onClick={closeMenu}>{t('nav.contact')}</Link>
-          <Link href="/booking" onClick={closeMenu}>{t('nav.book')}</Link>
+          {BOOKING_ENABLED && <Link href="/booking" onClick={closeMenu}>{t('nav.book')}</Link>}
         </Box>
         <Button className={styles.languageButton} onClick={() => onLanguageChange(isHebrew ? 'en' : 'he')}>{isHebrew ? 'EN' : 'עב'}</Button>
       </Toolbar>

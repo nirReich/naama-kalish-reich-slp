@@ -1,6 +1,14 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import HomePage from './page';
+
+const flags = vi.hoisted(() => ({ bookingEnabled: false }));
+
+vi.mock('./features', () => ({
+  get BOOKING_ENABLED() {
+    return flags.bookingEnabled;
+  },
+}));
 
 beforeEach(() => {
   window.localStorage.setItem('site-language', 'en');
@@ -22,5 +30,28 @@ describe('HomePage locale', () => {
       expect(document.documentElement.lang).toBe('en');
       expect(document.documentElement.dir).toBe('ltr');
     });
+  });
+});
+
+describe('HomePage booking flag', () => {
+  const bookingHrefs = () => screen.getAllByRole('link').map((link) => link.getAttribute('href')).filter((href) => href === '/booking');
+
+  it('hides booking links and sends calls to action to contact when disabled', async () => {
+    flags.bookingEnabled = false;
+    render(<HomePage />);
+
+    expect(await screen.findByRole('link', { name: 'Let’s talk' })).toHaveAttribute('href', '#contact');
+    expect(screen.getByRole('link', { name: 'Start with a conversation' })).toHaveAttribute('href', '#contact');
+    expect(screen.queryByRole('link', { name: 'Book a session' })).not.toBeInTheDocument();
+    expect(bookingHrefs()).toHaveLength(0);
+  });
+
+  it('links to booking when enabled', async () => {
+    flags.bookingEnabled = true;
+    render(<HomePage />);
+
+    expect(await screen.findByRole('link', { name: 'Let’s talk' })).toHaveAttribute('href', '/booking');
+    expect(screen.getByRole('link', { name: 'Start with a conversation' })).toHaveAttribute('href', '/booking');
+    expect(screen.getByRole('link', { name: 'Book a session' })).toHaveAttribute('href', '/booking');
   });
 });
