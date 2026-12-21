@@ -41,12 +41,12 @@ npm run build
 
 - `nkr_slp_frontend/app/` — Next.js App Router pages, layout, and shared styles.
 - `nkr_slp_frontend/components/` — reusable page sections and UI components.
-- `nkr_slp_frontend/messages/` — Hebrew and English translations.
+- `nkr_slp_frontend/translations/` — Hebrew and English translations.
 - `nkr_slp_frontend/public/assets/` — images and logo served by the website.
 - `nkr_slp_backend/` — reserved for future backend work.
 - `ROADMAP.md` — phased website roadmap.
 
-Translation copy is managed in `nkr_slp_frontend/messages/he.json` and `nkr_slp_frontend/messages/en.json` and rendered through the `t()` function from `react-i18next`.
+Translation copy is managed in `nkr_slp_frontend/translations/he.json` and `nkr_slp_frontend/translations/en.json` and rendered through the `t()` function from `react-i18next`.
 
 ## License and repository visibility
 

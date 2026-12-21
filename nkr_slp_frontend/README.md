@@ -15,6 +15,6 @@ The appointment page is available at `/booking`. It reads availability from the 
 
 ## Content
 
-- Translation copy lives in `messages/he.json` and `messages/en.json` and is rendered with `t()` from `react-i18next`.
+- Translation copy lives in `translations/he.json` and `translations/en.json` and is rendered with `t()` from `react-i18next`.
 - The supplied logo and photos are served from `public/assets/`.
 - Phone, clinic address, and service descriptions are draft details and should be confirmed before publishing.

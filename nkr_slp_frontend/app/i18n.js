@@ -2,8 +2,8 @@
 
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import he from '../messages/he.json';
-import en from '../messages/en.json';
+import he from '../translations/he.json';
+import en from '../translations/en.json';
 
 if (!i18n.isInitialized) {
   i18n.use(initReactI18next).init({
