@@ -3,7 +3,7 @@ import SocialLinks from '../SocialLinks/SocialLinks';
 import LegalDialog, { LEGAL_DOCS } from '../LegalDialog/LegalDialog';
 import styles from './SiteFooter.module.css';
 
-export default function SiteFooter({ t, homeHref = '#home' }) {
+export default function SiteFooter({ t }) {
   return (
     <Box component="footer" className={styles.footer}>
       <div className={styles.details}>
@@ -11,7 +11,6 @@ export default function SiteFooter({ t, homeHref = '#home' }) {
         <span>{t('profession')}</span>
       </div>
       <SocialLinks label={t('socialLinks')} />
-      <Link href={homeHref} aria-label={`NKR – ${t('backToTop')}`} className={styles.homeLink}>NKR</Link>
       <nav aria-label={t('legal.navLabel')} className={styles.legal}>
         {LEGAL_DOCS.map((doc) => <Link key={doc} href={`#${doc}`} className={styles.legalLink}>{t(`legal.${doc}.title`)}</Link>)}
       </nav>

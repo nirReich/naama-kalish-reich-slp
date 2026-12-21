@@ -256,7 +256,7 @@ export default function BookingPage() {
           )}
         </Container>
       </Box>
-      <SiteFooter t={t} homeHref="/#home" />
+      <SiteFooter t={t} />
       <DeveloperBadge />
     </Box>
   );

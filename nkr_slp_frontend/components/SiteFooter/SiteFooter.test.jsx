@@ -22,9 +22,9 @@ describe('SiteFooter', () => {
     expect(within(legal).getByRole('link', { name: 'Terms of use' })).toHaveAttribute('href', '#terms');
   });
 
-  it('includes the visible monogram in the back-to-top link name', () => {
+  it('has no back-to-top monogram link', () => {
     render(<SiteFooter t={t} />);
 
-    expect(screen.getByRole('link', { name: 'NKR – Back to top' })).toHaveAttribute('href', '#home');
+    expect(screen.queryByRole('link', { name: /NKR/ })).not.toBeInTheDocument();
   });
 });
