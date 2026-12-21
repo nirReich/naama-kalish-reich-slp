@@ -11,7 +11,6 @@ import styles from './BookingPage.module.css';
 
 const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001/api/v1').replace(/\/$/, '');
 const CALENDAR_TIME_ZONE = process.env.NEXT_PUBLIC_CALENDAR_TIME_ZONE || 'Asia/Jerusalem';
-const DURATION_MINUTES = 60;
 const RANGE_DAYS = 14;
 
 function dateAtOffset(offset) {
@@ -35,6 +34,10 @@ function getDateInTimeZone(isoDateTime) {
   }).formatToParts(new Date(isoDateTime));
   const part = (type) => parts.find((entry) => entry.type === type)?.value;
   return `${part('year')}-${part('month')}-${part('day')}`;
+}
+
+function slotDurationMinutes(slot) {
+  return Math.round((new Date(slot.endsAt).getTime() - new Date(slot.startsAt).getTime()) / 60_000);
 }
 
 function formatDate(isoDate, locale) {
@@ -91,7 +94,7 @@ export default function BookingPage() {
     setLoadError(false);
     setSelectedSlot(null);
 
-    fetch(`${API_BASE}/appointments/availability?startDate=${startDate}&endDate=${endDate}&durationMinutes=${DURATION_MINUTES}`, {
+    fetch(`${API_BASE}/appointments/availability?startDate=${startDate}&endDate=${endDate}`, {
       signal: controller.signal,
     })
       .then((response) => {
@@ -127,6 +130,7 @@ export default function BookingPage() {
     return groups;
   }, {}), [slots]);
   const daySlots = slotsByDate[selectedDate] || [];
+  const displayedSlot = selectedSlot || slots[0];
 
   const handleLanguageChange = (nextLanguage) => {
     setLanguage(nextLanguage);
@@ -150,7 +154,7 @@ export default function BookingPage() {
           patientEmail: formData.get('patientEmail'),
           patientPhone: formData.get('patientPhone') || null,
           startsAt: selectedSlot.startsAt,
-          durationMinutes: DURATION_MINUTES,
+          durationMinutes: slotDurationMinutes(selectedSlot),
         }),
       });
       if (!response.ok) throw new Error('Appointment request failed');
@@ -174,7 +178,7 @@ export default function BookingPage() {
             <Typography className={styles.eyebrow}>{t('booking.eyebrow')}</Typography>
             <Typography component="h1" className={styles.title}>{t('booking.title')}</Typography>
             <Typography className={styles.description}>{t('booking.description')}</Typography>
-            <Typography className={styles.duration}>{t('booking.duration', { minutes: DURATION_MINUTES })}</Typography>
+            {displayedSlot && <Typography className={styles.duration}>{t('booking.duration', { minutes: slotDurationMinutes(displayedSlot) })}</Typography>}
           </Box>
 
           {bookingStatus ? (
