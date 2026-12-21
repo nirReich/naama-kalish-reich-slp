@@ -171,8 +171,9 @@ export default function BookingPage() {
 
   return (
     <Box className={`${styles.site} ${language === 'he' ? 'rtl' : 'ltr'}`}>
+      <a href="#main" className="skip-link">{t('skipToContent')}</a>
       <Header language={language} onLanguageChange={handleLanguageChange} t={t} bookingPage />
-      <Box component="main" className={styles.main}>
+      <Box component="main" id="main" className={styles.main}>
         <Container maxWidth={false} disableGutters className={styles.container}>
           <Box className={styles.intro}>
             <Typography className={styles.eyebrow}>{t('booking.eyebrow')}</Typography>

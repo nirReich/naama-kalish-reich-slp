@@ -20,7 +20,7 @@ export default function ContactSection({ t, language }) {
 
   return <Box ref={ref} onFocusCapture={reveal} component="section" className={`${styles.section} ${motionClass}`} id="contact"><Container maxWidth={false} disableGutters>
     <Box className={styles.grid}><Box>
-      <Typography component="h2" className={styles.title}>{t('contact.title1')}<br />{t('contact.title2')}<br /><em>{t('contact.titleAccent')}</em></Typography>
+      <Typography component="h2" className={styles.title}>{t('contact.title1')}{' '}<br />{t('contact.title2')}{' '}<br /><em>{t('contact.titleAccent')}</em></Typography>
       <Typography className={styles.lead}>{t('contact.description')}</Typography>
     </Box><Box className={styles.details}>
       <Typography className={`${styles.label} ${styles.iconLabel}`}><PhoneOutlinedIcon className={styles.detailIcon} aria-hidden="true" />{t('contact.phoneLabel')}</Typography>
@@ -28,7 +28,7 @@ export default function ContactSection({ t, language }) {
       <Typography className={`${styles.label} ${styles.addressLabel} ${styles.iconLabel}`}><LocationOnOutlinedIcon className={styles.detailIcon} aria-hidden="true" />{t('contact.locationLabel')}</Typography>
       <Box className={styles.locations}>
         {clinics.map((clinic) => <Box key={clinic.id} className={styles.location}>
-          <Typography className={styles.address}>{clinic.street}<br />{clinic.city}</Typography>
+          <Typography className={styles.address}>{clinic.street}{' '}<br />{clinic.city}</Typography>
           <Link className={styles.map} href={`https://maps.google.com/?q=${mapQuery(clinic)}`} aria-label={`${t('contact.map')} — ${clinic.street}`} target="_blank" rel="noreferrer">{t('contact.map')}</Link>
         </Box>)}
       </Box>

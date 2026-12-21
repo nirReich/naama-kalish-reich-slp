@@ -21,7 +21,7 @@ export default function ServicesSection({ t }) {
   const motionClass = `${revealStyles.reveal} ${isVisible ? revealStyles.visible : ''}`;
 
   return <Box ref={ref} onFocusCapture={reveal} component="section" className={`${styles.section} ${motionClass}`} id="services"><Container maxWidth={false} disableGutters>
-    <Box className={styles.heading}><Typography component="h2" className={styles.title}>{t('services.title1')}<br /><em>{t('services.titleAccent')}</em></Typography><Typography className={styles.intro}>{t('services.description')}</Typography></Box>
+    <Box className={styles.heading}><Typography component="h2" className={styles.title}>{t('services.title1')}{' '}<br /><em>{t('services.titleAccent')}</em></Typography><Typography className={styles.intro}>{t('services.description')}</Typography></Box>
     <Box className={styles.grid}>{services.map((service, index) => <ServiceCard key={service.id} revealDelay={index * 90} icon={service.icon} title={t(`services.${service.id}.title`)} description={t(`services.${service.id}.description`)} href="#contact" />)}</Box>
     <Typography className={styles.footnote}>{t('services.note')}</Typography>
   </Container></Box>;

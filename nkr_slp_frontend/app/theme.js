@@ -4,7 +4,7 @@ export const theme = createTheme({
   direction: 'rtl',
   palette: {
     mode: 'light',
-    primary: { main: '#a96f69' },
+    primary: { main: '#8f5a55' },
     secondary: { main: '#d6a09d' },
     background: { default: '#faf7f4', paper: '#fffdfb' },
     text: { primary: '#24201f', secondary: '#766f6b' },

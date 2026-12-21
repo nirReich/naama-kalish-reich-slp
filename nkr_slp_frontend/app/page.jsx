@@ -40,8 +40,9 @@ export default function HomePage() {
 
   return (
     <Box className={isHebrew ? 'site rtl' : 'site ltr'}>
+      <a href="#main" className="skip-link">{t('skipToContent')}</a>
       <Header language={language} onLanguageChange={changeLanguage} t={t} />
-      <Box component="main">
+      <Box component="main" id="main">
         <HeroSection t={t} />
         <AboutSection t={t} />
         <ServicesSection t={t} />

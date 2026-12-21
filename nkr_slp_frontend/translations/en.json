@@ -5,6 +5,8 @@
   "mainNavigation": "Main navigation",
   "openMenu": "Open menu",
   "closeMenu": "Close menu",
+  "skipToContent": "Skip to content",
+  "socialLinks": "Social links",
   "backToTop": "Back to top",
   "nav": { "about": "About", "services": "Areas of care", "approach": "My approach", "contact": "Get in touch", "book": "Book a session" },
   "hero": {

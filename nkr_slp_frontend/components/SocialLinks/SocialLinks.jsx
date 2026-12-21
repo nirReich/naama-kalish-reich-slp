@@ -15,9 +15,9 @@ const socialLinks = [
   { label: 'Email', href: `mailto:${site.email}`, Icon: EmailOutlinedIcon, className: styles.email },
 ];
 
-export default function SocialLinks() {
+export default function SocialLinks({ label }) {
   return (
-    <Box component="nav" className={styles.bar} aria-label="Social links">
+    <Box component="nav" className={styles.bar} aria-label={label}>
       {socialLinks.map(({ label, href, Icon, className, external }) => (
         <IconButton
           key={label}

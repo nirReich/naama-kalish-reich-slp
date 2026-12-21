@@ -9,8 +9,8 @@ export default function SiteFooter({ t, homeHref = '#home' }) {
         <span>© {t('brand')}</span>
         <span>{t('profession')}</span>
       </div>
-      <SocialLinks />
-      <Link href={homeHref} aria-label={t('backToTop')} className={styles.homeLink}>NKR</Link>
+      <SocialLinks label={t('socialLinks')} />
+      <Link href={homeHref} aria-label={`NKR – ${t('backToTop')}`} className={styles.homeLink}>NKR</Link>
     </Box>
   );
 }

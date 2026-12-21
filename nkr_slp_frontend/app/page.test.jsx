@@ -55,3 +55,33 @@ describe('HomePage booking flag', () => {
     expect(screen.getByRole('link', { name: 'Book a session' })).toHaveAttribute('href', '/booking');
   });
 });
+
+describe('HomePage accessibility', () => {
+  it('keeps a space between words split across heading lines', async () => {
+    render(<HomePage />);
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Find your voice.' })).toBeInTheDocument();
+    document.querySelectorAll('h1 br, h2 br, h3 br').forEach((br) => {
+      expect(br.previousSibling?.textContent).toMatch(/\s$/);
+    });
+  });
+
+  it('offers a skip link to the main content', async () => {
+    const { container } = render(<HomePage />);
+
+    expect(await screen.findByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main');
+    expect(container.querySelector('main')).toHaveAttribute('id', 'main');
+  });
+
+  it('hides the decorative hero monogram from assistive technology', async () => {
+    render(<HomePage />);
+
+    expect(await screen.findByText('נ׳')).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('marks the English developer credit as English', async () => {
+    render(<HomePage />);
+
+    expect((await screen.findByText(/Powered by/)).closest('aside')).toHaveAttribute('lang', 'en');
+  });
+});
