@@ -84,5 +84,169 @@
     "phoneLabel": "Phone",
     "locationLabel": "Clinic",
     "map": "Open map"
+  },
+  "legal": {
+    "close": "Close",
+    "navLabel": "Legal information",
+    "updated": "Last updated: {{date}}",
+    "contactTitle": "Contact details",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
+    "accessibility": {
+      "title": "Accessibility statement",
+      "updatedDate": "21 December 2026",
+      "sections": [
+        {
+          "heading": "Our commitment",
+          "paragraphs": [
+            "Naama Kalish Reich, Speech-Language Pathologist, is committed to providing equal and accessible service to everyone, including people with disabilities. This website is designed to be simple and comfortable to use for as many people as possible, on any device and with any way of browsing."
+          ]
+        },
+        {
+          "heading": "Accessibility level",
+          "paragraphs": [
+            "The website has been adapted in accordance with the Israeli Equal Rights for Persons with Disabilities (Service Accessibility Adjustments) Regulations, 2013, and Israeli Standard IS 5568, which is based on WCAG 2.0 level AA.",
+            "The website was also checked against WCAG 2.1 level AA, using automated testing tools and manual checks of keyboard navigation, color contrast and zoom."
+          ]
+        },
+        {
+          "heading": "What we have adapted",
+          "items": [
+            "Semantic page structure with defined headings and navigation regions, to support screen readers.",
+            "Full keyboard navigation, including a “Skip to content” link and a clear focus indicator.",
+            "Color contrast of at least 4.5:1 for regular text.",
+            "Text alternatives for meaningful images.",
+            "Hebrew and English versions, each with the correct text direction.",
+            "Layouts adapted for phones, tablets and computers, with zoom up to 200% without loss of content.",
+            "Animations turned off for visitors who have asked their device to reduce motion."
+          ]
+        },
+        {
+          "heading": "Known limitations",
+          "paragraphs": [
+            "The embedded map is provided by Google Maps and is not fully under our control. The clinic addresses are also shown as text, next to a link that opens the map.",
+            "Links to social networks and other external websites lead to third-party services, whose accessibility is their responsibility."
+          ]
+        },
+        {
+          "heading": "Clinic accessibility",
+          "paragraphs": [
+            "For details about accessibility arrangements at the clinics in Tel Aviv-Yafo and Ra'anana, or to arrange adjustments before your visit, please contact us in advance and we will be happy to help."
+          ]
+        },
+        {
+          "heading": "Accessibility enquiries",
+          "paragraphs": [
+            "If you have difficulty using the website or have a suggestion for improvement, we would like to hear from you. The accessibility coordinator is Naama Kalish Reich. You can reach her by phone at {{phone}} or by email at {{email}}, and we will get back to you as soon as possible.",
+            "To help us address your enquiry, please describe the problem, the page where it happened, and the browser and assistive technology you were using, if any."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "updatedDate": "21 December 2026",
+      "sections": [
+        {
+          "heading": "General",
+          "paragraphs": [
+            "This policy explains what information is collected when you use the website of Naama Kalish Reich, Speech-Language Pathologist, and how it is used. We respect your privacy and act in accordance with the Israeli Protection of Privacy Law, 1981, and the regulations under it."
+          ]
+        },
+        {
+          "heading": "Information we collect",
+          "paragraphs": [
+            "The website has no forms, no sign-up and no user accounts, and we do not use cookies or analytics and advertising tools.",
+            "When you contact us by phone, WhatsApp or email, we receive the details you choose to share, such as your name, contact details and the content of your message. This information is used only to reply to you and to coordinate care, and is not shared with others for advertising."
+          ]
+        },
+        {
+          "heading": "Technical information and third-party services",
+          "paragraphs": [
+            "The servers hosting the website may record basic technical information, such as IP address, browser type and time of visit, in order to operate and secure the website.",
+            "The website loads fonts from Google Fonts and an embedded map from Google Maps. When these load, your browser sends your IP address and other technical details to Google, subject to Google's privacy policy.",
+            "Links to Instagram, Facebook and WhatsApp lead to external services, whose use is subject to their own privacy policies."
+          ]
+        },
+        {
+          "heading": "Storage in your browser",
+          "paragraphs": [
+            "Your language choice is saved only in your browser's local storage and is not sent to us."
+          ]
+        },
+        {
+          "heading": "Medical information",
+          "paragraphs": [
+            "Please avoid sending detailed medical or clinical information in messages before the introductory meeting. Information shared as part of treatment is kept confidential, in line with professional confidentiality obligations and the law."
+          ]
+        },
+        {
+          "heading": "Retention and security",
+          "paragraphs": [
+            "Messages are kept only for as long as they are needed for the purpose they were sent for, or as required by law. We take reasonable measures to protect information from unauthorized access or use."
+          ]
+        },
+        {
+          "heading": "Your rights",
+          "paragraphs": [
+            "Under the Protection of Privacy Law, you may ask to review the information held about you, to correct it or to have it deleted. To do so, contact us by phone at {{phone}} or by email at {{email}}."
+          ]
+        },
+        {
+          "heading": "Changes to this policy",
+          "paragraphs": [
+            "This policy may be updated from time to time. The version published on the website is the binding one, and the date of the last update appears at the top of the page."
+          ]
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of use",
+      "updatedDate": "21 December 2026",
+      "sections": [
+        {
+          "heading": "General",
+          "paragraphs": [
+            "This website presents information about the speech-language therapy services of Naama Kalish Reich, Speech-Language Pathologist. By using the website you agree to these terms. The Hebrew version of these terms is the binding one."
+          ]
+        },
+        {
+          "heading": "Not a substitute for professional advice",
+          "paragraphs": [
+            "The information on the website is general only and does not constitute diagnosis, advice or treatment. For any question about a personal situation, please consult a qualified professional."
+          ]
+        },
+        {
+          "heading": "Intellectual property",
+          "paragraphs": [
+            "The content of the website, including text, photos and the logo, belongs to Naama Kalish Reich or is used with permission. It may not be copied, distributed or published without prior written consent."
+          ]
+        },
+        {
+          "heading": "External links",
+          "paragraphs": [
+            "The website links to websites and services operated by others, such as Instagram, Facebook, WhatsApp and Google Maps. We are not responsible for their content or their privacy policies."
+          ]
+        },
+        {
+          "heading": "Liability",
+          "paragraphs": [
+            "We make every effort to keep the information on the website accurate and up to date, but it is provided as is and may contain errors or change. No liability is accepted for damage resulting from reliance on the information on the website or from faults in its operation."
+          ]
+        },
+        {
+          "heading": "Privacy and accessibility",
+          "paragraphs": [
+            "The use of information you share with us is governed by the privacy policy. Information about the accessibility of the website and the clinics appears in the accessibility statement. Links to both are at the bottom of every page."
+          ]
+        },
+        {
+          "heading": "Changes and governing law",
+          "paragraphs": [
+            "These terms may be updated from time to time, and the version published on the website is the binding one. Use of the website is governed by the laws of the State of Israel, and the competent courts in Tel Aviv-Yafo have exclusive jurisdiction."
+          ]
+        }
+      ]
+    }
   }
 }

@@ -1,0 +1,12 @@
+.dialog :global(.MuiDialog-paper){background:var(--paper);border-radius:16px;margin:16px}
+.title:global(.MuiDialogTitle-root){display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 28px;font-size:clamp(24px,3vw,32px);font-weight:400;letter-spacing:-.02em}
+.close:global(.MuiIconButton-root){color:var(--ink)}
+.content:global(.MuiDialogContent-root){padding:20px 28px 28px;border-color:var(--line)}
+.updated:global(.MuiTypography-root){color:var(--muted);font-size:13px;margin:0 0 24px}
+.section{margin-bottom:24px}
+.contact{padding-top:22px;border-top:1px solid var(--line);margin-bottom:0}
+.heading:global(.MuiTypography-root){font-size:18px;font-weight:500;margin:0 0 8px}
+.paragraph:global(.MuiTypography-root){font-size:15px;line-height:1.8;margin:0 0 8px}
+.list{margin:0 0 8px;padding-inline-start:22px;font-size:15px;line-height:1.8}
+.link:global(.MuiLink-root){color:var(--clay);text-decoration:underline;text-underline-offset:3px;unicode-bidi:isolate}
+@media(max-width:680px){.dialog :global(.MuiDialog-paper){margin:8px;max-height:calc(100% - 16px)}.title:global(.MuiDialogTitle-root){padding:16px 18px}.content:global(.MuiDialogContent-root){padding:16px 18px 22px}}
