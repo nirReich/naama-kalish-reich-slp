@@ -1,0 +1,27 @@
+{
+  "phone": {
+    "display": "050-225-5125",
+    "tel": "+972502255125"
+  },
+  "email": "kalishn@gmail.com",
+  "whatsapp": "972544281134",
+  "clinics": [
+    {
+      "id": "tel-aviv",
+      "street": { "he": "רחוב טירת צבי 8", "en": "8 Tirat Tsvi Street" },
+      "city": { "he": "תל אביב-יפו", "en": "Tel Aviv-Yafo, Israel" },
+      "embedMap": false
+    },
+    {
+      "id": "raanana",
+      "street": { "he": "רחוב סשה ארגוב 20", "en": "20 Sasha Argov Street" },
+      "city": { "he": "רעננה", "en": "Ra'anana" },
+      "embedMap": true
+    }
+  ],
+  "social": {
+    "instagram": "https://www.instagram.com/naamakalishreich_slp_dub/",
+    "facebook": "https://www.facebook.com/naamaklinait",
+    "google": "https://www.google.com/search?q=%D7%A0%D7%A2%D7%9E%D7%94+%D7%A7%D7%9C%D7%99%D7%A9+%D7%A8%D7%99%D7%99%D7%9A"
+  }
+}

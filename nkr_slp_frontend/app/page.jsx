@@ -46,7 +46,7 @@ export default function HomePage() {
         <AboutSection t={t} />
         <ServicesSection t={t} />
         <ApproachSection t={t} />
-        <ContactSection t={t} />
+        <ContactSection t={t} language={language} />
       </Box>
       <SiteFooter t={t} />
       <DeveloperBadge />
