@@ -1,0 +1,8 @@
+.page{width:100%;min-height:100vh;display:flex;align-items:center;justify-content:center;gap:clamp(32px,6vw,72px);padding:48px 7vw;background:var(--paper)}
+.text{display:flex;flex-direction:column;align-items:flex-start;gap:16px;text-align:start}
+.logo{height:var(--logo-height,160px);width:auto;flex-shrink:0;box-sizing:border-box;border:3px solid #cbbde2;border-radius:12px}
+.title:global(.MuiTypography-root){font-size:clamp(32px,5vw,48px);font-weight:400;letter-spacing:-.03em;margin:0}
+.description:global(.MuiTypography-root){max-width:440px;color:var(--muted);font-size:16px;line-height:1.8;margin:0}
+.button:global(.MuiButton-root){margin-top:12px;min-height:52px;padding:0 24px;border-radius:4px;background:#eee8f6;color:var(--ink);font-size:14px;font-weight:500;transition:transform .2s}
+.button:global(.MuiButton-root):hover{transform:translateY(-2px)}
+@media(max-width:680px){.page{flex-direction:column;text-align:center}.text{align-items:center;text-align:center}.logo{order:-1;width:120px;height:auto}}

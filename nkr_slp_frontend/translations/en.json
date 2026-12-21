@@ -84,6 +84,11 @@
     "locationLabel": "Clinic",
     "map": "Open map"
   },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The link may be wrong, or the page may have been removed.",
+    "home": "Back to home page"
+  },
   "legal": {
     "close": "Close",
     "navLabel": "Legal information",
