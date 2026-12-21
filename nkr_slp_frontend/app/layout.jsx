@@ -1,10 +1,27 @@
 import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
 import Providers from './providers';
 import './globals.css';
+import site from '../config/site.json';
+
+const title = 'נעמה קליש רייך | קלינאית תקשורת';
+const description = 'נעמה קליש רייך, קלינאית תקשורת. מידע על תחומי הטיפול ויצירת קשר.';
+const image = '/assets/og-image.jpg';
 
 export const metadata = {
-  title: 'נעמה קליש רייך | קלינאית תקשורת',
-  description: 'נעמה קליש רייך, קלינאית תקשורת. מידע על תחומי הטיפול ויצירת קשר.',
+  metadataBase: new URL(site.url),
+  title,
+  description,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    locale: 'he_IL',
+    siteName: 'נעמה קליש רייך',
+    title,
+    description,
+    images: [{ url: image, width: 1200, height: 630, alt: 'נעמה קליש רייך, קלינאית תקשורת' }],
+  },
+  twitter: { card: 'summary_large_image', title, description, images: [image] },
 };
 
 export default function RootLayout({ children }) {

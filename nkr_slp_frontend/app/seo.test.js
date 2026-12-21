@@ -1,0 +1,40 @@
+import { describe, expect, it } from 'vitest';
+import site from '../config/site.json';
+import { metadata } from './layout';
+import robots from './robots';
+import sitemap from './sitemap';
+
+describe('site metadata', () => {
+  it('resolves relative URLs against the configured site URL', () => {
+    expect(metadata.metadataBase.href).toBe(new URL(site.url).href);
+    expect(metadata.alternates.canonical).toBe('/');
+  });
+
+  it('describes the social preview card', () => {
+    expect(metadata.openGraph).toMatchObject({
+      type: 'website',
+      url: '/',
+      locale: 'he_IL',
+      siteName: 'נעמה קליש רייך',
+      title: metadata.title,
+      description: metadata.description,
+      images: [{ url: '/assets/og-image.jpg', width: 1200, height: 630 }],
+    });
+    expect(metadata.twitter).toMatchObject({ card: 'summary_large_image', images: ['/assets/og-image.jpg'] });
+  });
+});
+
+describe('robots.txt', () => {
+  it('allows crawling and points to the sitemap', () => {
+    expect(robots()).toEqual({
+      rules: { userAgent: '*', allow: '/' },
+      sitemap: `${site.url}/sitemap.xml`,
+    });
+  });
+});
+
+describe('sitemap.xml', () => {
+  it('lists the home page only while booking is disabled', () => {
+    expect(sitemap()).toEqual([{ url: `${site.url}/` }]);
+  });
+});
