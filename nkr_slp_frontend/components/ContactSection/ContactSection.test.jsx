@@ -17,19 +17,19 @@ describe('ContactSection', () => {
     expect(screen.getByRole('link', { name: '050-225-5125' })).toHaveAttribute('href', 'tel:+972502255125');
   });
 
-  it('shows both clinic locations with separate map links', () => {
+  it('shows only the Ra\'anana clinic with a map link', () => {
     render(<ContactSection t={t} language="en" />);
 
     expect(screen.getByText(/20 Sasha Argov Street/)).toBeInTheDocument();
     expect(screen.getByText(/Ra'anana/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Open map — 8 Tirat Tsvi Street' })).toHaveAttribute('href', expect.stringContaining('Tirat'));
-    expect(screen.getByRole('link', { name: 'Open map — 20 Sasha Argov Street' })).toHaveAttribute('href', expect.stringContaining('Sasha'));
+    expect(screen.getAllByRole('link', { name: /^Open map/ })).toHaveLength(1);
+    expect(screen.getByRole('link', { name: 'Open map: 20 Sasha Argov Street' })).toHaveAttribute('href', expect.stringContaining('Sasha'));
   });
 
   it('shows clinic addresses in Hebrew when the language is Hebrew', () => {
     render(<ContactSection t={t} language="he" />);
 
     expect(screen.getByText(/רחוב סשה ארגוב 20/)).toBeInTheDocument();
-    expect(screen.getByTitle('Open map — רחוב סשה ארגוב 20')).toBeInTheDocument();
+    expect(screen.getByTitle('Open map: רחוב סשה ארגוב 20')).toBeInTheDocument();
   });
 });

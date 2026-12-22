@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { AppBar, Box, Button, IconButton, Link, Toolbar } from '@mui/material';
 import { BOOKING_ENABLED } from '../../app/features';
+import SocialLinks from '../SocialLinks/SocialLinks';
 import styles from './Header.module.css';
 
 export default function Header({ language, onLanguageChange, t, bookingPage = false }) {
@@ -14,7 +15,7 @@ export default function Header({ language, onLanguageChange, t, bookingPage = fa
     <AppBar position="static" elevation={0} color="transparent" className={styles.header}>
       <Toolbar className={styles.inner}>
         <Link href={bookingPage ? '/#home' : '#home'} className={styles.brand} aria-label={t('brand')} onClick={closeMenu}>
-          <img src="/assets/nkr-logo.jpg" alt={t('brand')} />
+          <img src="/assets/nkr-logo-full.webp" alt={t('brand')} />
         </Link>
         <IconButton className={styles.menuToggle} onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? t('closeMenu') : t('openMenu')} aria-expanded={menuOpen}>
           {menuOpen ? '×' : '☰'}
@@ -27,6 +28,7 @@ export default function Header({ language, onLanguageChange, t, bookingPage = fa
           {BOOKING_ENABLED && <Link href="/booking" onClick={closeMenu}>{t('nav.book')}</Link>}
         </Box>
         <Button className={styles.languageButton} onClick={() => onLanguageChange(isHebrew ? 'en' : 'he')}>{isHebrew ? 'EN' : 'עב'}</Button>
+        <Box className={styles.social}><SocialLinks label={t('socialLinks')} /></Box>
       </Toolbar>
     </AppBar>
   );

@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Box, Button, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import './i18n';
+import Button from '../components/Button/Button';
 import styles from './not-found.module.css';
 
 export default function NotFound() {
@@ -41,9 +42,9 @@ export default function NotFound() {
       <Box ref={textRef} className={styles.text}>
         <Typography component="h1" className={styles.title}>{t('notFound.title')}</Typography>
         <Typography className={styles.description}>{t('notFound.description')}</Typography>
-        <Button component="a" href="/" className={styles.button}>{t('notFound.home')}</Button>
+        <Button href="/" className={styles.button}>{t('notFound.home')}</Button>
       </Box>
-      <img src="/assets/nkr-logo.jpg" alt={t('brand')} className={styles.logo} />
+      <img src="/assets/nkr-logo-full.webp" alt={t('brand')} className={styles.logo} />
     </Box>
   );
 }

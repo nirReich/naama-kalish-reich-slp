@@ -8,12 +8,6 @@
   "whatsapp": "972502255125",
   "clinics": [
     {
-      "id": "tel-aviv",
-      "street": { "he": "רחוב טירת צבי 8", "en": "8 Tirat Tsvi Street" },
-      "city": { "he": "תל אביב-יפו", "en": "Tel Aviv-Yafo, Israel" },
-      "embedMap": false
-    },
-    {
       "id": "raanana",
       "street": { "he": "רחוב סשה ארגוב 20", "en": "20 Sasha Argov Street" },
       "city": { "he": "רעננה", "en": "Ra'anana" },

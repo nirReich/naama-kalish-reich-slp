@@ -1,0 +1,9 @@
+.primary:global(.MuiButton-root),.blush:global(.MuiButton-root){min-height:52px;padding:0 24px;font-size:14px;font-weight:500;color:var(--ink)}
+.primary:global(.MuiButton-root){background:#eee8f6;transition:transform .2s,background .2s}
+.primary:global(.MuiButton-root):hover{background:#e2d9ef;transform:translateY(-2px)}
+.blush:global(.MuiButton-root){background:#f2ded8}
+.blush:global(.MuiButton-root):hover{background:white}
+.solid:global(.MuiButton-root){min-height:48px;background:var(--clay);color:white;font-size:14px}
+.solid:global(.MuiButton-root):hover{background:#925b56}
+.solid:global(.Mui-disabled){background:#d9d0cc;color:#fff}
+.text:global(.MuiButton-root){color:var(--clay);font-size:13px;white-space:nowrap}

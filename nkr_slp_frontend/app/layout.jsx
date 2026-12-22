@@ -12,6 +12,12 @@ export const metadata = {
   title,
   description,
   alternates: { canonical: '/' },
+  icons: {
+    icon: [
+      { url: '/icon-dark.png', type: 'image/png', sizes: '192x192', media: '(prefers-color-scheme: dark)' },
+      { url: '/icon-light.png', type: 'image/png', sizes: '192x192', media: '(prefers-color-scheme: light)' },
+    ],
+  },
   openGraph: {
     type: 'website',
     url: '/',

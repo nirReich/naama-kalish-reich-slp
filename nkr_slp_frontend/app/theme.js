@@ -10,8 +10,11 @@ export const theme = createTheme({
     text: { primary: '#24201f', secondary: '#766f6b' },
   },
   typography: {
-    fontFamily: 'Heebo, Arial, sans-serif',
+    fontFamily: 'Rubik, Arial, sans-serif',
     button: { textTransform: 'none', fontWeight: 500 },
   },
   shape: { borderRadius: 0 },
+  components: {
+    MuiButton: { styleOverrides: { root: { borderRadius: 999 } } },
+  },
 });

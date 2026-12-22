@@ -12,4 +12,11 @@ describe('SocialLinks', () => {
     expect(screen.getByRole('link', { name: 'Google' })).toHaveAttribute('href', 'https://www.google.com/search?q=%D7%A0%D7%A2%D7%9E%D7%94+%D7%A7%D7%9C%D7%99%D7%A9+%D7%A8%D7%99%D7%99%D7%9A');
     expect(screen.getByRole('link', { name: 'Email' })).toHaveAttribute('href', 'mailto:kalishn@gmail.com');
   });
+
+  it('uses the round Facebook and Gmail logos', () => {
+    render(<SocialLinks />);
+
+    expect(screen.getByTestId('FacebookRoundedIcon')).toBeInTheDocument();
+    expect(screen.getByTestId('GmailIcon')).toBeInTheDocument();
+  });
 });

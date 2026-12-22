@@ -13,7 +13,7 @@ describe('NotFound', () => {
   it('shows the logo, a message and a link home in Hebrew by default', async () => {
     render(<NotFound />);
 
-    expect(screen.getByRole('img', { name: 'נעמה קליש רייך' })).toHaveAttribute('src', '/assets/nkr-logo.jpg');
+    expect(screen.getByRole('img', { name: 'נעמה קליש רייך' })).toHaveAttribute('src', '/assets/nkr-logo-full.webp');
     expect(screen.getByRole('heading', { level: 1, name: 'הדף לא נמצא' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'חזרה לדף הבית' })).toHaveAttribute('href', '/');
   });

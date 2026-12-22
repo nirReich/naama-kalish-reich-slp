@@ -1,7 +1,7 @@
 {
   "brand": "Naama Kalish Reich",
   "profession": "Speech-Language Pathologist",
-  "city": "Tel Aviv",
+  "city": "Ra'anana",
   "mainNavigation": "Main navigation",
   "openMenu": "Open menu",
   "closeMenu": "Close menu",
@@ -10,8 +10,8 @@
   "nav": { "about": "About", "services": "Areas of care", "approach": "My approach", "contact": "Get in touch", "book": "Book a session" },
   "hero": {
     "title": "Find your",
-    "titleAccent": "voice.",
-    "description": "A thoughtful space for growth, communication, and expression — for children and adults, at a pace and in a way that suits you.",
+    "titleAccent": "voice",
+    "description": "A thoughtful space for growth, communication, and expression for children and adults, at a pace and in a way that suits you.",
     "primary": "Let’s talk",
     "portraitAlt": "Naama Kalish Reich",
     "stampTop": "Listening",
@@ -22,15 +22,15 @@
   "sections": { "about": "About", "services": "Areas of care", "approach": "My approach", "contact": "Get in touch" },
   "about": {
     "title1": "Listening to",
-    "title2": "what is said —",
-    "titleAccent": "and what’s next.",
+    "title2": "what is said",
+    "titleAccent": "and what’s next",
     "lead": "Hello, I’m Naama Kalish Reich, a speech-language pathologist.",
     "description": "I support children and adults through assessment and therapy in communication, language, speech, voice, and oral functions. Every person and family has a story of their own, so I begin by listening, understanding your needs, and thinking together about a next step.",
     "link": "Let’s see how I can help"
   },
   "services": {
     "title1": "Everyone",
-    "titleAccent": "communicates their way.",
+    "titleAccent": "communicates their way",
     "description": "Care is tailored to age, needs, and personal goals. In an introductory conversation, we can explore what may be right for you.",
     "note": "Information on this website is general and is not a substitute for an individual assessment or professional advice.",
     "language": { "title": "Language & communication", "description": "Understanding and expression, vocabulary, sentence building, and everyday communication.", "linkLabel": "Ask about language and communication" },
@@ -40,15 +40,17 @@
   },
   "approach": {
     "photoAlt": "A therapy session with play and shared interaction",
+    "pausePhotos": "Pause photo slideshow",
+    "playPhotos": "Play photo slideshow",
     "title1": "A safe space",
     "title2": "to try, discover,",
-    "titleAccent": "and grow.",
-    "description": "A good process grows from connection, curiosity, and collaboration. Together, we set practical goals and look for ways to bring progress into everyday life — at home, in preschool, at school, and at work.",
+    "titleAccent": "and grow",
+    "description": "A good process grows from connection, curiosity, and collaboration. Together, we set practical goals and look for ways to bring progress into everyday life: at home, in preschool, at school, and at work.",
     "button": "Start with a conversation"
   },
   "booking": {
     "eyebrow": "Appointment booking",
-    "title": "Find a time that works for you.",
+    "title": "Find a time that works for you",
     "description": "Choose an available day and time for an introductory conversation with Naama.",
     "duration": "Session length: {{minutes}} minutes",
     "rangeLabel": "Available dates",
@@ -77,7 +79,7 @@
   "contact": {
     "title1": "Sometimes the",
     "title2": "first step is simply",
-    "titleAccent": "asking.",
+    "titleAccent": "asking",
     "description": "Get in touch for an introductory conversation and we can explore together whether and how I may be able to help.",
     "phoneLabel": "Phone",
     "locationLabel": "Clinic",
@@ -127,14 +129,14 @@
         {
           "heading": "Known limitations",
           "paragraphs": [
-            "The embedded map is provided by Google Maps and is not fully under our control. The clinic addresses are also shown as text, next to a link that opens the map.",
+            "The embedded map is provided by Google Maps and is not fully under our control. The clinic address is also shown as text, next to a link that opens the map.",
             "Links to social networks and other external websites lead to third-party services, whose accessibility is their responsibility."
           ]
         },
         {
           "heading": "Clinic accessibility",
           "paragraphs": [
-            "For details about accessibility arrangements at the clinics in Tel Aviv-Yafo and Ra'anana, or to arrange adjustments before your visit, please contact us in advance and we will be happy to help."
+            "For details about accessibility arrangements at the clinic in Ra'anana, or to arrange adjustments before your visit, please contact us in advance and we will be happy to help."
           ]
         },
         {
@@ -240,7 +242,7 @@
         {
           "heading": "Privacy and accessibility",
           "paragraphs": [
-            "The use of information you share with us is governed by the privacy policy. Information about the accessibility of the website and the clinics appears in the accessibility statement. Links to both are at the bottom of every page."
+            "The use of information you share with us is governed by the privacy policy. Information about the accessibility of the website and the clinic appears in the accessibility statement. Links to both are at the bottom of every page."
           ]
         },
         {

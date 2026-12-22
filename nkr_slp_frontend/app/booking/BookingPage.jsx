@@ -1,12 +1,12 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, Box, Button, Container, TextField, Typography } from '@mui/material';
+import { Alert, Box, Button as MuiButton, Container, TextField, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import '../i18n';
+import Button from '../../components/Button/Button';
 import Header from '../../components/Header/Header';
 import SiteFooter from '../../components/SiteFooter/SiteFooter';
-import DeveloperBadge from '../../components/DeveloperBadge/DeveloperBadge';
 import styles from './BookingPage.module.css';
 
 const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:3001/api/v1').replace(/\/$/, '');
@@ -193,14 +193,14 @@ export default function BookingPage() {
               {selectedSlot && <Typography className={styles.successTime}>
                 {formatDate(getDateInTimeZone(selectedSlot.startsAt), locale)} · {formatTime(selectedSlot.startsAt, locale)}
               </Typography>}
-              <Button component="a" href="/" className={styles.secondaryButton}>{t('booking.backHome')}</Button>
+              <Button variant="text" href="/" className={styles.secondaryButton}>{t('booking.backHome')}</Button>
             </Box>
           ) : (
             <Box className={styles.bookingGrid}>
               <Box className={styles.availability}>
                 <Box className={styles.rangeHeader}>
                   <Typography component="h2" className={styles.formTitle}>{t('booking.rangeLabel')}</Typography>
-                  <Button className={styles.rangeButton} onClick={() => setRangeIndex((index) => index + 1)} disabled={loadingSlots}>
+                  <Button variant="text" onClick={() => setRangeIndex((index) => index + 1)} disabled={loadingSlots}>
                     {t('booking.nextRange')}
                   </Button>
                 </Box>
@@ -213,7 +213,7 @@ export default function BookingPage() {
                   <Box className={styles.dateGrid} aria-label={t('booking.rangeLabel')}>
                     {dates.map((date) => {
                       const count = slotsByDate[date]?.length || 0;
-                      return <Button
+                      return <MuiButton
                         key={date}
                         className={`${styles.dateButton} ${date === selectedDate ? styles.dateSelected : ''}`}
                         aria-pressed={date === selectedDate}
@@ -221,18 +221,18 @@ export default function BookingPage() {
                         onClick={() => { setSelectedDate(date); setSelectedSlot(null); }}
                       >
                         <span>{formatDate(date, locale)}</span>
-                        <small>{count > 0 ? count : '—'}</small>
-                      </Button>;
+                        <small>{count > 0 ? count : '-'}</small>
+                      </MuiButton>;
                     })}
                   </Box>
                   <Typography className={styles.chooseDate}>{t('booking.chooseDate')}</Typography>
                   <Box className={styles.timeGrid}>
-                    {daySlots.map((slot) => <Button
+                    {daySlots.map((slot) => <MuiButton
                       key={slot.startsAt}
                       className={`${styles.timeButton} ${selectedSlot?.startsAt === slot.startsAt ? styles.timeSelected : ''}`}
                       aria-pressed={selectedSlot?.startsAt === slot.startsAt}
                       onClick={() => setSelectedSlot(slot)}
-                    >{formatTime(slot.startsAt, locale)}</Button>)}
+                    >{formatTime(slot.startsAt, locale)}</MuiButton>)}
                   </Box>
                 </>}
               </Box>
@@ -247,7 +247,7 @@ export default function BookingPage() {
                 <TextField name="patientPhone" label={t('booking.phone')} type="tel" fullWidth autoComplete="tel" inputProps={{ maxLength: 40 }} />
                 {submitError && <Alert severity="error">{t('booking.submitError')}</Alert>}
                 <Typography className={styles.privacy}>{t('booking.privacy')}</Typography>
-                <Button type="submit" className={styles.submitButton} disabled={!selectedSlot || submitting}>
+                <Button type="submit" variant="solid" disabled={!selectedSlot || submitting}>
                   {submitting ? t('booking.submitting') : t('booking.submit')}
                 </Button>
                 {!selectedSlot && <Typography className={styles.selectSlot}>{t('booking.selectSlot')}</Typography>}
@@ -257,7 +257,6 @@ export default function BookingPage() {
         </Container>
       </Box>
       <SiteFooter t={t} />
-      <DeveloperBadge />
     </Box>
   );
 }

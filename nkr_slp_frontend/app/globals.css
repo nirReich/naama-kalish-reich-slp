@@ -1,6 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Rubik:ital,wght@0,300..700;1,300..700&display=swap');
 
-:root{--paper:#faf7f4;--white:#fffdfb;--ink:#24201f;--muted:#766f6b;--rose:#d6a09d;--rose-pale:#f0d9d5;--clay:#8f5a55;--line:#e9dfda;--serif:"Playfair Display",Georgia,serif;--sans:"Heebo",Arial,sans-serif}
+:root{--paper:#faf7f4;--white:#fffdfb;--ink:#24201f;--muted:#766f6b;--rose:#d6a09d;--rose-pale:#f0d9d5;--clay:#8f5a55;--line:#e9dfda;--serif:"Playfair Display",Georgia,serif;--sans:"Rubik",Arial,sans-serif}
+:root:lang(he){--serif:var(--sans)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300}

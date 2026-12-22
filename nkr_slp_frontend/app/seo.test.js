@@ -10,6 +10,13 @@ describe('site metadata', () => {
     expect(metadata.alternates.canonical).toBe('/');
   });
 
+  it('serves a tab icon for each color scheme', () => {
+    expect(metadata.icons.icon).toEqual([
+      expect.objectContaining({ url: '/icon-dark.png', media: '(prefers-color-scheme: dark)' }),
+      expect.objectContaining({ url: '/icon-light.png', media: '(prefers-color-scheme: light)' }),
+    ]);
+  });
+
   it('describes the social preview card', () => {
     expect(metadata.openGraph).toMatchObject({
       type: 'website',

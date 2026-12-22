@@ -22,6 +22,12 @@ describe('SiteFooter', () => {
     expect(within(legal).getByRole('link', { name: 'Terms of use' })).toHaveAttribute('href', '#terms');
   });
 
+  it('contains the developer credit', () => {
+    const { container } = render(<SiteFooter t={t} />);
+
+    expect(container.querySelector('footer')).toContainElement(screen.getByText(/Powered by/));
+  });
+
   it('has no back-to-top monogram link', () => {
     render(<SiteFooter t={t} />);
 

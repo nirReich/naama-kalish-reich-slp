@@ -60,7 +60,7 @@ describe('HomePage accessibility', () => {
   it('keeps a space between words split across heading lines', async () => {
     render(<HomePage />);
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Find your voice.' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Find your voice' })).toBeInTheDocument();
     document.querySelectorAll('h1 br, h2 br, h3 br').forEach((br) => {
       expect(br.previousSibling?.textContent).toMatch(/\s$/);
     });
@@ -76,12 +76,13 @@ describe('HomePage accessibility', () => {
   it('hides the decorative hero monogram from assistive technology', async () => {
     render(<HomePage />);
 
-    expect(await screen.findByText('נ׳')).toHaveAttribute('aria-hidden', 'true');
+    const monograms = await screen.findAllByText('נ');
+    monograms.forEach((monogram) => expect(monogram).toHaveAttribute('aria-hidden', 'true'));
   });
 
   it('marks the English developer credit as English', async () => {
     render(<HomePage />);
 
-    expect((await screen.findByText(/Powered by/)).closest('aside')).toHaveAttribute('lang', 'en');
+    expect(await screen.findByText(/Powered by/)).toHaveAttribute('lang', 'en');
   });
 });

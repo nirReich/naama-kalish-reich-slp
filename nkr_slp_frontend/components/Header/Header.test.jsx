@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import Header from './Header';
@@ -14,6 +14,12 @@ describe('Header', () => {
     await user.click(screen.getByRole('button', { name: 'EN' }));
 
     expect(onLanguageChange).toHaveBeenCalledWith('en');
+  });
+
+  it('contains the social links', () => {
+    render(<Header language="he" onLanguageChange={vi.fn()} t={t} />);
+
+    expect(within(screen.getByRole('banner')).getByRole('navigation', { name: 'socialLinks' })).toBeInTheDocument();
   });
 
   it('toggles mobile navigation and closes it after a navigation link is selected', async () => {
