@@ -15,7 +15,7 @@ export default function HeroSection({ t }) {
         </Box>
       </Box>
       <Box className={styles.visual}>
-        <Box className={styles.portrait}><img src="/assets/naama-portrait.png" alt={t('hero.portraitAlt')} /></Box>
+        <Box className={styles.portrait}><img src="/assets/naama-portrait.webp" alt={t('hero.portraitAlt')} /></Box>
         <Box className={styles.stamp}><span>{t('hero.stampTop')}</span><span className={styles.stampStar}>✳</span><span>{t('hero.stampBottom')}</span></Box>
         <Box className={styles.caption}>{t('hero.captionLine1')}{' '}<br />{t('hero.captionLine2')}</Box>
       </Box>
