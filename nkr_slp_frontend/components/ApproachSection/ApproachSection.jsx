@@ -2,6 +2,7 @@ import { Box, Typography } from '@mui/material';
 import { BOOKING_ENABLED } from '../../app/features';
 import Button from '../Button/Button';
 import PhotoSlideshow from '../PhotoSlideshow/PhotoSlideshow';
+import Doodle from '../Doodle/Doodle';
 import styles from './ApproachSection.module.css';
 import useReveal from '../Reveal/useReveal';
 import revealStyles from '../Reveal/Reveal.module.css';
@@ -23,6 +24,7 @@ export default function ApproachSection({ t }) {
   return <Box ref={ref} onFocusCapture={reveal} component="section" className={`${styles.section} ${motionClass}`} id="approach">
     <Box className={styles.photo}><PhotoSlideshow photos={PHOTOS} label={t('approach.photoAlt')} pauseLabel={t('approach.pausePhotos')} playLabel={t('approach.playPhotos')} /></Box>
     <Box className={styles.copy}>
+      <Doodle name="bubbles" className={styles.doodle} />
       <Typography component="h2" className={styles.title}>{t('approach.title1')}{' '}<br />{t('approach.title2')}{' '}<br /><em>{t('approach.titleAccent')}</em></Typography>
       <Typography className={styles.description}>{t('approach.description')}</Typography>
       <Button variant="blush" href={BOOKING_ENABLED ? '/booking' : '#contact'}>{t('approach.button')}</Button>

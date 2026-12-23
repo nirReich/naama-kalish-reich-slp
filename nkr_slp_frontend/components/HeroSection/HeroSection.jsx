@@ -1,11 +1,13 @@
 import { Box, Typography } from '@mui/material';
 import { BOOKING_ENABLED } from '../../app/features';
 import Button from '../Button/Button';
+import Doodle from '../Doodle/Doodle';
 import styles from './HeroSection.module.css';
 
 export default function HeroSection({ t }) {
   return (
     <Box component="section" className={styles.hero} id="home">
+      <Doodle name="squiggle" className={styles.doodle} />
       <Box className={styles.copy}>
         <Typography component="h1" className={styles.title}><img src="/assets/nkr-logo-text-transparent.webp" alt={`${t('brand')}, ${t('profession')}`} /></Typography>
         <Typography className={styles.text}>{t('hero.description')}</Typography>

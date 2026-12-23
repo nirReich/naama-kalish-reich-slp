@@ -2,6 +2,7 @@ import { Box, Container, Link, Typography } from '@mui/material';
 import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
 import site from '../../config/site.json';
+import Doodle from '../Doodle/Doodle';
 import styles from './ContactSection.module.css';
 import useReveal from '../Reveal/useReveal';
 import revealStyles from '../Reveal/Reveal.module.css';
@@ -18,7 +19,7 @@ export default function ContactSection({ t, language }) {
   const embedded = clinics.find((clinic) => clinic.embedMap);
   const mapQuery = (clinic) => encodeURIComponent(`${clinic.street} ${clinic.city}`);
 
-  return <Box ref={ref} onFocusCapture={reveal} component="section" className={`${styles.section} ${motionClass}`} id="contact"><Container maxWidth={false} disableGutters>
+  return <Box ref={ref} onFocusCapture={reveal} component="section" className={`${styles.section} ${motionClass}`} id="contact"><Doodle name="plane" className={styles.doodle} /><Container maxWidth={false} disableGutters>
     <Box className={styles.grid}><Box>
       <Typography component="h2" className={styles.title}>{t('contact.title1')}{' '}<br />{t('contact.title2')}{' '}<br /><em>{t('contact.titleAccent')}</em></Typography>
       <Typography className={styles.lead}>{t('contact.description')}</Typography>
