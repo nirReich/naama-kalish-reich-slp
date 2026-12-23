@@ -7,9 +7,8 @@ export default function HeroSection({ t }) {
   return (
     <Box component="section" className={styles.hero} id="home">
       <Box className={styles.copy}>
-        <Typography component="h1" className={styles.title}>{t('hero.title')}{' '}<br /><em>{t('hero.titleAccent')}</em></Typography>
+        <Typography component="h1" className={styles.title}><img src="/assets/nkr-logo-text-transparent.webp" alt={`${t('brand')}, ${t('profession')}`} /></Typography>
         <Typography className={styles.text}>{t('hero.description')}</Typography>
-        <Box className={styles.note}><span className={styles.noteMark} aria-hidden="true">נ</span><span>{t('brand')}{' '}<br /><small>{t('profession')}</small></span></Box>
         <Box className={styles.actions}>
           <Button href={BOOKING_ENABLED ? '/booking' : '#contact'} className={styles.button}>{t('hero.primary')}</Button>
         </Box>

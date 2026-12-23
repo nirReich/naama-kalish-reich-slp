@@ -16,6 +16,12 @@ describe('Header', () => {
     expect(onLanguageChange).toHaveBeenCalledWith('en');
   });
 
+  it('shows the image-only logo', () => {
+    render(<Header language="he" onLanguageChange={vi.fn()} t={t} />);
+
+    expect(screen.getByRole('img', { name: 'brand' })).toHaveAttribute('src', '/assets/nkr-logo-icon-transparent.webp');
+  });
+
   it('contains the social links', () => {
     render(<Header language="he" onLanguageChange={vi.fn()} t={t} />);
 

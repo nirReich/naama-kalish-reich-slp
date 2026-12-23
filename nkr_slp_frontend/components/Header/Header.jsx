@@ -15,7 +15,7 @@ export default function Header({ language, onLanguageChange, t, bookingPage = fa
     <AppBar position="static" elevation={0} color="transparent" className={styles.header}>
       <Toolbar className={styles.inner}>
         <Link href={bookingPage ? '/#home' : '#home'} className={styles.brand} aria-label={t('brand')} onClick={closeMenu}>
-          <img src="/assets/nkr-logo-full.webp" alt={t('brand')} />
+          <img src="/assets/nkr-logo-icon-transparent.webp" alt={t('brand')} />
         </Link>
         <IconButton className={styles.menuToggle} onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? t('closeMenu') : t('openMenu')} aria-expanded={menuOpen}>
           {menuOpen ? '×' : '☰'}

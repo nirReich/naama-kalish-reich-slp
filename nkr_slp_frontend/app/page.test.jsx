@@ -25,7 +25,7 @@ describe('HomePage locale', () => {
   it('restores English and synchronizes document language and direction', async () => {
     render(<HomePage />);
 
-    expect(await screen.findByRole('heading', { name: /find your/i })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /naama kalish reich/i })).toBeInTheDocument();
     await waitFor(() => {
       expect(document.documentElement.lang).toBe('en');
       expect(document.documentElement.dir).toBe('ltr');
@@ -60,7 +60,7 @@ describe('HomePage accessibility', () => {
   it('keeps a space between words split across heading lines', async () => {
     render(<HomePage />);
 
-    expect(await screen.findByRole('heading', { level: 1, name: 'Find your voice' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Naama Kalish Reich, Speech-Language Pathologist' })).toBeInTheDocument();
     document.querySelectorAll('h1 br, h2 br, h3 br').forEach((br) => {
       expect(br.previousSibling?.textContent).toMatch(/\s$/);
     });

@@ -14,13 +14,20 @@ describe('HeroSection', () => {
     expect(document.querySelector('a[href="#services"]')).toBeNull();
   });
 
-  it('shows the description, then the name, then the contact button', () => {
+  it('shows the logo text as the main heading', () => {
+    render(<HeroSection t={t} />);
+    const heading = screen.getByRole('heading', { level: 1, name: `${t('brand')}, ${t('profession')}` });
+
+    expect(heading.querySelector('img')).toHaveAttribute('src', '/assets/nkr-logo-text-transparent.webp');
+  });
+
+  it('shows the logo text, then the description, then the contact button', () => {
     render(<HeroSection t={t} />);
     const description = screen.getByText(t('hero.description'));
-    const name = screen.getByText(t('profession')).parentElement;
+    const heading = screen.getByRole('heading', { level: 1 });
     const button = screen.getByRole('link', { name: t('hero.primary') });
 
-    expect(follows(description, name)).toBe(true);
-    expect(follows(name, button)).toBe(true);
+    expect(follows(heading, description)).toBe(true);
+    expect(follows(description, button)).toBe(true);
   });
 });
