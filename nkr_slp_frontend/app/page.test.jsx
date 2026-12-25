@@ -41,7 +41,7 @@ describe('HomePage booking flag', () => {
     render(<HomePage />);
 
     expect(await screen.findByRole('link', { name: 'Let’s talk' })).toHaveAttribute('href', '#contact');
-    expect(screen.getByRole('link', { name: 'Start with a conversation' })).toHaveAttribute('href', '#contact');
+    expect(screen.getByRole('link', { name: 'Arrange an introductory conversation' })).toHaveAttribute('href', '#contact');
     expect(screen.queryByRole('link', { name: 'Book a session' })).not.toBeInTheDocument();
     expect(bookingHrefs()).toHaveLength(0);
   });
@@ -51,7 +51,7 @@ describe('HomePage booking flag', () => {
     render(<HomePage />);
 
     expect(await screen.findByRole('link', { name: 'Let’s talk' })).toHaveAttribute('href', '/booking');
-    expect(screen.getByRole('link', { name: 'Start with a conversation' })).toHaveAttribute('href', '/booking');
+    expect(screen.getByRole('link', { name: 'Arrange an introductory conversation' })).toHaveAttribute('href', '/booking');
     expect(screen.getByRole('link', { name: 'Book a session' })).toHaveAttribute('href', '/booking');
   });
 });

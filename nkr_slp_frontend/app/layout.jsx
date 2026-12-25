@@ -3,8 +3,8 @@ import Providers from './providers';
 import './globals.css';
 import site from '../config/site.json';
 
-const title = 'נעמה קליש רייך | קלינאית תקשורת';
-const description = 'נעמה קליש רייך, קלינאית תקשורת. מידע על תחומי הטיפול ויצירת קשר.';
+const title = 'נעמה קליש רייך | קלינאית תקשורת ברעננה';
+const description = 'אבחון וטיפול לילדים ולמבוגרים בשפה, בדיבור, בקול ובתפקודי הפה, בגישה סבלנית ומקצועית. מוזמנים לשיחת היכרות עם נעמה קליש רייך, קלינאית תקשורת ברעננה.';
 const image = '/assets/og-image.jpg';
 
 export const metadata = {
