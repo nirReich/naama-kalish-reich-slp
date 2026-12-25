@@ -82,7 +82,37 @@
     "description": "You don’t need to know in advance whether therapy is needed, or what the difficulty is called. Call or write to me, and in an introductory conversation we’ll talk about what’s on your mind and see whether and how I can help.",
     "phoneLabel": "Phone",
     "locationLabel": "Clinic",
+    "formButton": "Leave your details",
     "map": "Open map"
+  },
+  "contactForm": {
+    "title": "Leave your details",
+    "close": "Close",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "phone": "Phone",
+    "phoneHint": "Phone number, at least 9 digits",
+    "email": "Email",
+    "optional": "(optional)",
+    "topic": "How can I help?",
+    "topics": {
+      "intro": "Introductory conversation",
+      "language": "Language & communication",
+      "speech": "Speech & articulation",
+      "voice": "Voice",
+      "oral": "Oral functions",
+      "other": "Something else"
+    },
+    "message": "Message",
+    "messagePlaceholder": "Tell me briefly how I can help. There’s no need to include medical information here, we’ll talk it through.",
+    "submit": "Send",
+    "sending": "Sending…",
+    "error": "We couldn’t send your message. Please try again in a moment, or write to me on WhatsApp.",
+    "successTitle": "Thank you, your message was sent",
+    "successMessage": "I’ll read it and get back to you.",
+    "done": "Close window",
+    "privacy": "I’ll only use your details to get back to you and coordinate care. They won’t be shared with others for advertising.",
+    "privacyLink": "Privacy policy"
   },
   "notFound": {
     "title": "Page not found",
@@ -149,7 +179,7 @@
     },
     "privacy": {
       "title": "Privacy policy",
-      "updatedDate": "21 December 2026",
+      "updatedDate": "25 December 2026",
       "sections": [
         {
           "heading": "General",
@@ -160,14 +190,15 @@
         {
           "heading": "Information we collect",
           "paragraphs": [
-            "The website has no forms, no sign-up and no user accounts, and we do not use cookies or analytics and advertising tools.",
-            "When you contact us by phone, WhatsApp or email, we receive the details you choose to share, such as your name, contact details and the content of your message. This information is used only to reply to you and to coordinate care, and is not shared with others for advertising."
+            "The website has a contact form, but no sign-up and no user accounts, and we do not use cookies or analytics and advertising tools.",
+            "When you contact us through the form or by phone, WhatsApp or email, we receive the details you choose to share, such as your name, contact details and the content of your message. This information is used only to reply to you and to coordinate care, and is not shared with others for advertising."
           ]
         },
         {
           "heading": "Technical information and third-party services",
           "paragraphs": [
             "The servers hosting the website may record basic technical information, such as IP address, browser type and time of visit, in order to operate and secure the website.",
+            "Contact form messages are sent through Cloudflare to our Gmail inbox and are not stored on the website itself.",
             "The website loads fonts from Google Fonts and an embedded map from Google Maps. When these load, your browser sends your IP address and other technical details to Google, subject to Google's privacy policy.",
             "Links to Instagram, Facebook and WhatsApp lead to external services, whose use is subject to their own privacy policies."
           ]

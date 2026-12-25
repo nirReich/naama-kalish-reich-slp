@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { Box, Link } from '@mui/material';
 import SocialLinks from '../SocialLinks/SocialLinks';
+import ContactDialog from '../ContactDialog/ContactDialog';
 import LegalDialog, { LEGAL_DOCS } from '../LegalDialog/LegalDialog';
 import DeveloperBadge from '../DeveloperBadge/DeveloperBadge';
 import WhatsAppButton from '../WhatsAppButton/WhatsAppButton';
@@ -23,6 +24,7 @@ export default function SiteFooter({ t }) {
       <WhatsAppButton label={t('whatsappButton')} footerRef={footerRef} />
       <DeveloperBadge />
       <LegalDialog t={t} />
+      <ContactDialog t={t} />
     </Box>
   );
 }

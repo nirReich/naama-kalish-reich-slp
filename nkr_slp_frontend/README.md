@@ -13,6 +13,17 @@ Open `http://localhost:3000`. Hebrew is the default language. Use the `EN` / `ע
 
 The appointment page is available at `/booking`. It reads availability from the NestJS backend and submits booking requests to it. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_API_BASE_URL` to the deployed backend API URL when it is not running at `http://localhost:3001/api/v1`.
 
+## Contact form
+
+The form posts to `/api/contact`, handled by `worker/index.js`, which emails the clinic through the Cloudflare `send_email` binding in `wrangler.jsonc`. `next dev` does not serve this endpoint; to try it locally:
+
+```sh
+npm run build
+npx wrangler dev
+```
+
+Delivery requires `naamakalish.com` to be set up in Cloudflare Email Service / Email Routing, with the clinic's address added and verified as a destination address.
+
 ## Content
 
 - Translation copy lives in `translations/he.json` and `translations/en.json` and is rendered with `t()` from `react-i18next`.

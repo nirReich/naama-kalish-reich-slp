@@ -1,0 +1,80 @@
+import site from '../config/site.json';
+
+export const TOPICS = {
+  intro: 'שיחת היכרות',
+  language: 'שפה ותקשורת',
+  speech: 'דיבור והיגוי',
+  voice: 'קול',
+  oral: 'תפקודי פה',
+  other: 'נושא אחר',
+};
+
+const LIMITS = { firstName: 60, lastName: 60, phone: 20, email: 254, message: 2000 };
+const MAX_BODY_LENGTH = 20000;
+const PHONE = /^[0-9 +()-]{9,20}$/;
+const EMAIL = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/;
+
+const reply = (status) => Response.json({ ok: status === 200 }, { status });
+
+function parse(body) {
+  if (!body || typeof body !== 'object') return null;
+  const values = Object.fromEntries(Object.keys(LIMITS).map((key) => [key, typeof body[key] === 'string' ? body[key].trim() : '']));
+  const withinLimits = Object.entries(LIMITS).every(([key, limit]) => values[key].length <= limit);
+  const valid = withinLimits
+    && values.firstName && values.lastName && values.message
+    && PHONE.test(values.phone)
+    && (!values.email || EMAIL.test(values.email))
+    && Object.hasOwn(TOPICS, body.topic);
+  return valid ? { ...values, topic: TOPICS[body.topic] } : null;
+}
+
+async function handleContact(request, env) {
+  if (request.method !== 'POST') return reply(405);
+  if (request.headers.get('origin') !== new URL(request.url).origin) return reply(403);
+
+  const { success } = await env.CONTACT_RATE_LIMITER.limit({ key: request.headers.get('cf-connecting-ip') ?? 'unknown' });
+  if (!success) return reply(429);
+
+  const raw = await request.text();
+  if (raw.length > MAX_BODY_LENGTH) return reply(413);
+
+  let body;
+  try {
+    body = JSON.parse(raw);
+  } catch {
+    return reply(400);
+  }
+  if (body?.website) return reply(200);
+
+  const contact = parse(body);
+  if (!contact) return reply(400);
+
+  const name = `${contact.firstName} ${contact.lastName}`.replace(/\s+/g, ' ');
+  try {
+    await env.CONTACT_EMAIL.send({
+      from: { email: `website@${new URL(site.url).hostname}`, name: 'אתר נעמה קליש רייך' },
+      to: site.email,
+      ...(contact.email && { replyTo: contact.email }),
+      subject: `פנייה חדשה מהאתר: ${name}`,
+      text: [
+        `שם: ${name}`,
+        `טלפון: ${contact.phone}`,
+        `מייל: ${contact.email || 'לא נמסר'}`,
+        `נושא: ${contact.topic}`,
+        '',
+        contact.message,
+      ].join('\n'),
+    });
+  } catch (error) {
+    console.error('Contact email failed', error?.code);
+    return reply(502);
+  }
+  return reply(200);
+}
+
+export default {
+  fetch(request, env) {
+    if (new URL(request.url).pathname === '/api/contact') return handleContact(request, env);
+    return env.ASSETS.fetch(request);
+  },
+};

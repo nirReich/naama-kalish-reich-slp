@@ -2,6 +2,7 @@ import { Box, Container, Link, Typography } from '@mui/material';
 import PhoneOutlinedIcon from '@mui/icons-material/PhoneOutlined';
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
 import site from '../../config/site.json';
+import Button from '../Button/Button';
 import Doodle from '../Doodle/Doodle';
 import styles from './ContactSection.module.css';
 import useReveal from '../Reveal/useReveal';
@@ -23,6 +24,7 @@ export default function ContactSection({ t, language }) {
     <Box className={styles.grid}><Box>
       <Typography component="h2" className={styles.title}>{t('contact.title1')}{' '}<br />{t('contact.title2')}{' '}<br /><em>{t('contact.titleAccent')}</em></Typography>
       <Typography className={styles.lead}>{t('contact.description')}</Typography>
+      <Button href="#contact-form" className={styles.formButton}>{t('contact.formButton')}</Button>
     </Box><Box className={styles.details}>
       <Box><Typography className={`${styles.label} ${styles.iconLabel}`}><PhoneOutlinedIcon className={styles.detailIcon} aria-hidden="true" />{t('contact.phoneLabel')}</Typography>
       <Link className={styles.phone} href={`tel:${site.phone.tel}`}>{site.phone.display}</Link></Box>
