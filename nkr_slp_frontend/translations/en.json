@@ -1,4 +1,5 @@
 {
+  "pageTitle": "Naama Kalish Reich | Speech-Language Pathologist in Ra'anana",
   "brand": "Naama Kalish Reich",
   "profession": "Speech-Language Pathologist",
   "city": "Ra'anana",
@@ -7,8 +8,9 @@
   "closeMenu": "Close menu",
   "skipToContent": "Skip to content",
   "socialLinks": "Social links",
+  "footerSocialLinks": "Social links in the footer",
   "whatsappButton": "Message me on WhatsApp",
-  "nav": { "about": "About", "services": "Areas of care", "approach": "My approach", "contact": "Get in touch", "book": "Book a session" },
+  "nav": { "about": "About", "services": "Areas of care", "approach": "My approach", "colleagues": "Colleagues", "contact": "Get in touch", "book": "Book a session" },
   "hero": {
     "description": "I’m here to listen, understand what’s on your mind, and support you or your child step by step, with patience, professional care, and a pace that feels right for you.",
     "primary": "Let’s talk",
@@ -101,6 +103,7 @@
       "speech": "Speech & articulation",
       "voice": "Voice",
       "oral": "Oral functions",
+      "colleagues": "Services for colleagues",
       "other": "Something else"
     },
     "message": "Message",
@@ -113,6 +116,19 @@
     "done": "Close window",
     "privacy": "I’ll only use your details to get back to you and coordinate care. They won’t be shared with others for advertising.",
     "privacyLink": "Privacy policy"
+  },
+  "colleagues": {
+    "pageTitle": "Services for colleagues | Naama Kalish Reich, Speech-Language Pathologist",
+    "title": "Think, learn,",
+    "titleAccent": "and grow together",
+    "description": "Clinical work raises questions that are good to think through with someone else in the field. I offer training, consultations, workshops, and peer learning for speech-language pathologists, students, and therapists from other fields.",
+    "primary": "Let’s talk",
+    "services": {
+      "training": { "title": "Training", "description": "Professional guidance for speech-language pathologists, students, and those starting out: thinking together about cases, treatment goals, and questions that come up at work.", "photoAlt": "Naama smiling in front of a presentation at a study day", "tablePhotoAlt": "Naama smiling behind a table of bottles, cups, and spoons, in front of a slide", "slidePhotoAlt": "Naama presenting feeding and drinking tools for infants and children beside a slide" },
+      "consultation": { "title": "Consultations", "description": "Paid professional consultations for speech-language pathologists and therapists from other fields, focused on a case or question from your work.", "photoAlt": "Naama smiling in a light shirt, in front of a wall with flower paintings" },
+      "workshops": { "title": "Workshops & peer learning", "description": "Group sessions for professionals, on a topic we choose together and adapt to the group’s needs. We also learn from one another: sharing knowledge, questions, and dilemmas from our work, and thinking them through together.", "photoAlt": "A group of professionals sitting in a circle and listening to Naama" }
+    },
+    "closing": { "title": "Let’s think", "titleAccent": "together", "description": "Tell me what interests you or what you’d like to consult about, and I’ll get back to you. If you’re writing about a case, please leave out any details that identify a client.", "button": "Leave your details" }
   },
   "notFound": {
     "title": "Page not found",

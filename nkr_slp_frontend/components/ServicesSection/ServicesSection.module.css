@@ -3,4 +3,5 @@
 .doodle{top:46%;inset-inline-start:2.5vw;width:min(7vw,120px)}
 :global(.rtl) .doodle{transform:scaleX(-1)}
 @media(max-width:900px){.doodle{inset-inline-start:1.5vw;width:5vw}.section{padding-inline:8vw}}
-@media(max-width:680px){.doodle{top:auto;bottom:18px;inset-inline-start:3vw;width:58px}.section{padding:82px 7vw}.heading{display:block;margin:35px 0 27px}.intro:global(.MuiTypography-root){margin:21px 0 0;font-size:14px}.grid{grid-template-columns:1fr 1fr}.footnote:global(.MuiTypography-root){line-height:1.7}}
+@media(max-width:680px){.doodle{top:auto;bottom:18px;inset-inline-start:3vw;width:58px}.section{padding:82px 7vw}.heading{display:block;margin:35px 0 27px}.intro:global(.MuiTypography-root),:global(.ltr) .intro:global(.MuiTypography-root){margin:21px 0 0;font-size:14px}.grid{grid-template-columns:1fr 1fr}.footnote:global(.MuiTypography-root){line-height:1.7}}
+@media(max-width:359px){.grid{grid-template-columns:1fr}}

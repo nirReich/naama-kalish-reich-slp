@@ -22,6 +22,19 @@ describe('Header', () => {
     expect(screen.getByRole('img', { name: 'brand' })).toHaveAttribute('src', '/assets/nkr-logo-icon-transparent.webp');
   });
 
+  it.each([false, true])('links the logo to the plain home address (subPage: %s)', (subPage) => {
+    render(<Header language="he" onLanguageChange={vi.fn()} t={t} subPage={subPage} />);
+
+    expect(screen.getByRole('link', { name: 'brand' })).toHaveAttribute('href', '/');
+  });
+
+  it('links to the colleagues page and points section links home from other pages', () => {
+    render(<Header language="he" onLanguageChange={vi.fn()} t={t} subPage />);
+
+    expect(screen.getByRole('link', { name: 'nav.colleagues' })).toHaveAttribute('href', '/colleagues');
+    expect(screen.getByRole('link', { name: 'nav.services' })).toHaveAttribute('href', '/#services');
+  });
+
   it('contains the social links', () => {
     render(<Header language="he" onLanguageChange={vi.fn()} t={t} />);
 
@@ -38,5 +51,18 @@ describe('Header', () => {
     expect(screen.getByRole('button', { name: 'closeMenu' })).toHaveAttribute('aria-expanded', 'true');
     await user.click(screen.getByRole('link', { name: 'nav.about' }));
     expect(screen.getByRole('button', { name: 'openMenu' })).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('closes mobile navigation with Escape and returns focus to the toggle', async () => {
+    const user = userEvent.setup();
+    render(<Header language="en" onLanguageChange={vi.fn()} t={t} />);
+    await user.click(screen.getByRole('button', { name: 'openMenu' }));
+    await user.tab();
+
+    await user.keyboard('{Escape}');
+
+    const toggle = screen.getByRole('button', { name: 'openMenu' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle).toHaveFocus();
   });
 });

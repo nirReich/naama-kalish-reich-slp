@@ -32,6 +32,11 @@ describe('contact endpoint', () => {
     ['050-1234567', 'דיבור והיגוי', 'אשמח לשיחה'].forEach((text) => expect(mail.text).toContain(text));
   });
 
+  it('names the colleagues topic in the email', async () => {
+    expect((await post({ ...valid, topic: 'colleagues' })).status).toBe(200);
+    expect(env.CONTACT_EMAIL.send.mock.calls[0][0].text).toContain('נושא: שירותים לעמיתים');
+  });
+
   it('emails the override address when one is set', async () => {
     env.CONTACT_TO = 'test@example.com';
     expect((await post(valid)).status).toBe(200);

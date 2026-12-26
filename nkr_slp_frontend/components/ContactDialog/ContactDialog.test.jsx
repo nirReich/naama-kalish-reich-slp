@@ -37,6 +37,15 @@ describe('ContactDialog', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
+  it('starts on the introductory topic unless told otherwise', async () => {
+    const { unmount } = render(<ContactDialog t={t} />);
+    expect(await screen.findByLabelText(copy.topic)).toHaveValue('intro');
+    unmount();
+
+    render(<ContactDialog t={t} defaultTopic="colleagues" />);
+    expect(await screen.findByLabelText(copy.topic)).toHaveValue('colleagues');
+  });
+
   it('sends the form and confirms', async () => {
     render(<ContactDialog t={t} />);
     await fillAndSubmit(userEvent.setup());

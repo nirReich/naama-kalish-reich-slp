@@ -8,11 +8,11 @@ import Button from '../Button/Button';
 import styles from './ContactDialog.module.css';
 
 const HASH = '#contact-form';
-const TOPICS = ['intro', 'language', 'speech', 'voice', 'oral', 'other'];
+const TOPICS = ['intro', 'language', 'speech', 'voice', 'oral', 'colleagues', 'other'];
 
 const toPlainText = (value) => DOMPurify.sanitize(value, { ALLOWED_TAGS: [], RETURN_DOM: true }).textContent;
 
-export default function ContactDialog({ t }) {
+export default function ContactDialog({ t, defaultTopic = 'intro' }) {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState('idle');
 
@@ -91,7 +91,7 @@ export default function ContactDialog({ t }) {
             </label>
             <label className={`${styles.field} ${styles.wide}`}>
               <span>{t('contactForm.topic')}</span>
-              <select name="topic" defaultValue="intro">
+              <select name="topic" defaultValue={defaultTopic}>
                 {TOPICS.map((topic) => <option key={topic} value={topic}>{t(`contactForm.topics.${topic}`)}</option>)}
               </select>
             </label>
