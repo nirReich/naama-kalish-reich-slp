@@ -24,6 +24,10 @@ npx wrangler dev
 
 Delivery requires `naamakalish.com` to be set up in Cloudflare Email Service / Email Routing, with the clinic's address added and verified as a destination address.
 
+## Staging
+
+Pushes to `staging` deploy the `staging` environment in `wrangler.jsonc` to https://naama-kalish-reich-slp-staging.reich-nir.workers.dev, which `public/_headers` keeps out of search results. Pushes to `main` deploy production. Staging contact form messages go to the address in the staging Worker's `CONTACT_TO` secret, which must be a verified destination address in Cloudflare. Deploys require it to be set.
+
 ## Content
 
 - Translation copy lives in `translations/he.json` and `translations/en.json` and is rendered with `t()` from `react-i18next`.

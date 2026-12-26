@@ -53,7 +53,7 @@ async function handleContact(request, env) {
   try {
     await env.CONTACT_EMAIL.send({
       from: { email: `website@${new URL(site.url).hostname}`, name: 'אתר נעמה קליש רייך' },
-      to: site.email,
+      to: env.CONTACT_TO ?? site.email,
       ...(contact.email && { replyTo: contact.email }),
       subject: `פנייה חדשה מהאתר: ${name}`,
       text: [

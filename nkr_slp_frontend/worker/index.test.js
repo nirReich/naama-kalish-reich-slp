@@ -32,6 +32,12 @@ describe('contact endpoint', () => {
     ['050-1234567', 'דיבור והיגוי', 'אשמח לשיחה'].forEach((text) => expect(mail.text).toContain(text));
   });
 
+  it('emails the override address when one is set', async () => {
+    env.CONTACT_TO = 'test@example.com';
+    expect((await post(valid)).status).toBe(200);
+    expect(env.CONTACT_EMAIL.send.mock.calls[0][0].to).toBe('test@example.com');
+  });
+
   it('accepts a submission without an email address', async () => {
     expect((await post({ ...valid, email: '' })).status).toBe(200);
     expect(env.CONTACT_EMAIL.send.mock.calls[0][0]).not.toHaveProperty('replyTo');
