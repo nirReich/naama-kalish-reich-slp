@@ -8,7 +8,7 @@ const t = i18n.getFixedT('en');
 describe('SiteFooter', () => {
   it('contains the centered social links navigation', () => {
     const { container } = render(<SiteFooter t={t} />);
-    const socialLinks = screen.getByRole('navigation', { name: 'Social links' });
+    const socialLinks = screen.getByRole('navigation', { name: 'Social links in the footer' });
 
     expect(container.querySelector('footer')).toContainElement(socialLinks);
   });

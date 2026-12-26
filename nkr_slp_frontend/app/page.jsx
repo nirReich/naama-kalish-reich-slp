@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Box } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import './i18n';
+import useDocumentTitle from './useDocumentTitle';
 import Header from '../components/Header/Header';
 import HeroSection from '../components/HeroSection/HeroSection';
 import AboutSection from '../components/AboutSection/AboutSection';
@@ -30,6 +31,8 @@ export default function HomePage() {
     document.documentElement.lang = language;
     document.documentElement.dir = isHebrew ? 'rtl' : 'ltr';
   }, [language, isHebrew]);
+
+  useDocumentTitle(t('pageTitle'));
 
   const changeLanguage = (nextLanguage) => {
     setLanguage(nextLanguage);

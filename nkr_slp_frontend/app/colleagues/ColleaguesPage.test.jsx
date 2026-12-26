@@ -38,6 +38,7 @@ describe('ColleaguesPage', () => {
 
     expect(await screen.findByRole('heading', { level: 2, name: en.colleagues.services.workshops.title })).toBeInTheDocument();
     await waitFor(() => expect(document.documentElement.dir).toBe('ltr'));
+    expect(document.title).toBe(en.colleagues.pageTitle);
   });
 
   it('links to the contact form and back to the homepage sections', () => {

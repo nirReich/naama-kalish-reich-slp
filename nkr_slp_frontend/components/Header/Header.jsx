@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AppBar, Box, Button, IconButton, Link, Toolbar } from '@mui/material';
 import { BOOKING_ENABLED } from '../../app/features';
 import SocialLinks from '../SocialLinks/SocialLinks';
@@ -9,7 +9,19 @@ import styles from './Header.module.css';
 export default function Header({ language, onLanguageChange, t, subPage = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
+  const toggleRef = useRef(null);
   const isHebrew = language === 'he';
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const closeOnEscape = (event) => {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      toggleRef.current?.focus();
+    };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
 
   return (
     <AppBar position="static" elevation={0} color="transparent" className={styles.header}>
@@ -17,7 +29,7 @@ export default function Header({ language, onLanguageChange, t, subPage = false 
         <Link href="/" className={styles.brand} aria-label={t('brand')} onClick={closeMenu}>
           <img src="/assets/nkr-logo-icon-transparent.webp" alt={t('brand')} />
         </Link>
-        <IconButton className={styles.menuToggle} onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? t('closeMenu') : t('openMenu')} aria-expanded={menuOpen}>
+        <IconButton ref={toggleRef} className={styles.menuToggle} onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? t('closeMenu') : t('openMenu')} aria-expanded={menuOpen}>
           {menuOpen ? '×' : '☰'}
         </IconButton>
         <Box component="nav" className={`${styles.nav} ${menuOpen ? styles.open : ''}`} aria-label={t('mainNavigation')}>

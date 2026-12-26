@@ -52,4 +52,17 @@ describe('Header', () => {
     await user.click(screen.getByRole('link', { name: 'nav.about' }));
     expect(screen.getByRole('button', { name: 'openMenu' })).toHaveAttribute('aria-expanded', 'false');
   });
+
+  it('closes mobile navigation with Escape and returns focus to the toggle', async () => {
+    const user = userEvent.setup();
+    render(<Header language="en" onLanguageChange={vi.fn()} t={t} />);
+    await user.click(screen.getByRole('button', { name: 'openMenu' }));
+    await user.tab();
+
+    await user.keyboard('{Escape}');
+
+    const toggle = screen.getByRole('button', { name: 'openMenu' });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(toggle).toHaveFocus();
+  });
 });

@@ -17,7 +17,7 @@ export default function SiteFooter({ t, contactTopic }) {
         <span>© {t('brand')}</span>
         <span>{t('profession')}</span>
       </div>
-      <SocialLinks label={t('socialLinks')} />
+      <SocialLinks label={t('footerSocialLinks')} />
       <nav aria-label={t('legal.navLabel')} className={styles.legal}>
         {LEGAL_DOCS.map((doc) => <Link key={doc} href={`#${doc}`} className={styles.legalLink}>{t(`legal.${doc}.title`)}</Link>)}
       </nav>

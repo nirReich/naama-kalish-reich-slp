@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import '../i18n';
+import useDocumentTitle from '../useDocumentTitle';
 import Button from '../../components/Button/Button';
 import ColleagueService from '../../components/ColleagueService/ColleagueService';
 import Doodle from '../../components/Doodle/Doodle';
@@ -42,6 +43,8 @@ export default function ColleaguesPage() {
     document.documentElement.lang = language;
     document.documentElement.dir = isHebrew ? 'rtl' : 'ltr';
   }, [language, isHebrew]);
+
+  useDocumentTitle(t('colleagues.pageTitle'));
 
   const changeLanguage = (nextLanguage) => {
     setLanguage(nextLanguage);

@@ -29,6 +29,7 @@ describe('HomePage locale', () => {
     await waitFor(() => {
       expect(document.documentElement.lang).toBe('en');
       expect(document.documentElement.dir).toBe('ltr');
+      expect(document.title).toBe('Naama Kalish Reich | Speech-Language Pathologist in Ra\'anana');
     });
   });
 });
@@ -57,6 +58,14 @@ describe('HomePage booking flag', () => {
 });
 
 describe('HomePage accessibility', () => {
+  it('gives every navigation region its own name', async () => {
+    render(<HomePage />);
+    await screen.findByRole('link', { name: 'Skip to content' });
+
+    const names = screen.getAllByRole('navigation').map((nav) => nav.getAttribute('aria-label'));
+    expect(new Set(names).size).toBe(names.length);
+  });
+
   it('keeps a space between words split across heading lines', async () => {
     render(<HomePage />);
 

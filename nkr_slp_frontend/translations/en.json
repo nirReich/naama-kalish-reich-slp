@@ -1,4 +1,5 @@
 {
+  "pageTitle": "Naama Kalish Reich | Speech-Language Pathologist in Ra'anana",
   "brand": "Naama Kalish Reich",
   "profession": "Speech-Language Pathologist",
   "city": "Ra'anana",
@@ -7,6 +8,7 @@
   "closeMenu": "Close menu",
   "skipToContent": "Skip to content",
   "socialLinks": "Social links",
+  "footerSocialLinks": "Social links in the footer",
   "whatsappButton": "Message me on WhatsApp",
   "nav": { "about": "About", "services": "Areas of care", "approach": "My approach", "colleagues": "Colleagues", "contact": "Get in touch", "book": "Book a session" },
   "hero": {
@@ -116,6 +118,7 @@
     "privacyLink": "Privacy policy"
   },
   "colleagues": {
+    "pageTitle": "Services for colleagues | Naama Kalish Reich, Speech-Language Pathologist",
     "title": "Think, learn,",
     "titleAccent": "and grow together",
     "description": "Clinical work raises questions that are good to think through with someone else in the field. I offer training, consultations, workshops, and peer learning for speech-language pathologists, students, and therapists from other fields.",

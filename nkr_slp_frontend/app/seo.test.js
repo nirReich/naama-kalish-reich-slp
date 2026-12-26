@@ -4,8 +4,14 @@ import { metadata } from './layout';
 import { metadata as colleaguesMetadata } from './colleagues/page';
 import robots from './robots';
 import sitemap from './sitemap';
+import he from '../translations/he.json';
 
 describe('site metadata', () => {
+  it('uses the same Hebrew titles as the pages set in the browser', () => {
+    expect(he.pageTitle).toBe(metadata.title);
+    expect(he.colleagues.pageTitle).toBe(colleaguesMetadata.title);
+  });
+
   it('resolves relative URLs against the configured site URL', () => {
     expect(metadata.metadataBase.href).toBe(new URL(site.url).href);
     expect(metadata.alternates.canonical).toBe('/');
