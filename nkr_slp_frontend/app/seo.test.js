@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import site from '../config/site.json';
 import { metadata } from './layout';
+import { metadata as colleaguesMetadata } from './colleagues/page';
 import robots from './robots';
 import sitemap from './sitemap';
 
@@ -31,6 +32,16 @@ describe('site metadata', () => {
   });
 });
 
+describe('colleagues page metadata', () => {
+  it('describes its own page and keeps the shared preview image', () => {
+    const { title, description } = colleaguesMetadata;
+    expect(title).not.toBe(metadata.title);
+    expect(colleaguesMetadata.alternates.canonical).toBe('/colleagues');
+    expect(colleaguesMetadata.openGraph).toEqual({ ...metadata.openGraph, url: '/colleagues', title, description });
+    expect(colleaguesMetadata.twitter).toEqual({ ...metadata.twitter, title, description });
+  });
+});
+
 describe('robots.txt', () => {
   it('allows crawling and points to the sitemap', () => {
     expect(robots()).toEqual({
@@ -41,7 +52,7 @@ describe('robots.txt', () => {
 });
 
 describe('sitemap.xml', () => {
-  it('lists the home page only while booking is disabled', () => {
-    expect(sitemap()).toEqual([{ url: `${site.url}/` }]);
+  it('lists the public pages while booking is disabled', () => {
+    expect(sitemap()).toEqual([{ url: `${site.url}/` }, { url: `${site.url}/colleagues` }]);
   });
 });

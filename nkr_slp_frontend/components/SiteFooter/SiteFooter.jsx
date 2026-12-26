@@ -7,7 +7,7 @@ import DeveloperBadge from '../DeveloperBadge/DeveloperBadge';
 import WhatsAppButton from '../WhatsAppButton/WhatsAppButton';
 import styles from './SiteFooter.module.css';
 
-export default function SiteFooter({ t }) {
+export default function SiteFooter({ t, contactTopic }) {
   const footerRef = useRef(null);
 
   return (
@@ -24,7 +24,7 @@ export default function SiteFooter({ t }) {
       <WhatsAppButton label={t('whatsappButton')} footerRef={footerRef} />
       <DeveloperBadge />
       <LegalDialog t={t} />
-      <ContactDialog t={t} />
+      <ContactDialog t={t} defaultTopic={contactTopic} />
     </Box>
   );
 }

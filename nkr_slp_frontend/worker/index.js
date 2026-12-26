@@ -6,6 +6,7 @@ export const TOPICS = {
   speech: 'דיבור והיגוי',
   voice: 'קול',
   oral: 'תפקודי פה',
+  colleagues: 'שירותים לעמיתים',
   other: 'נושא אחר',
 };
 

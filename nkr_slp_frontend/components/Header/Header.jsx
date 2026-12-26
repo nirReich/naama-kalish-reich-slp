@@ -6,7 +6,7 @@ import { BOOKING_ENABLED } from '../../app/features';
 import SocialLinks from '../SocialLinks/SocialLinks';
 import styles from './Header.module.css';
 
-export default function Header({ language, onLanguageChange, t, bookingPage = false }) {
+export default function Header({ language, onLanguageChange, t, subPage = false }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
   const isHebrew = language === 'he';
@@ -14,17 +14,18 @@ export default function Header({ language, onLanguageChange, t, bookingPage = fa
   return (
     <AppBar position="static" elevation={0} color="transparent" className={styles.header}>
       <Toolbar className={styles.inner}>
-        <Link href={bookingPage ? '/#home' : '#home'} className={styles.brand} aria-label={t('brand')} onClick={closeMenu}>
+        <Link href="/" className={styles.brand} aria-label={t('brand')} onClick={closeMenu}>
           <img src="/assets/nkr-logo-icon-transparent.webp" alt={t('brand')} />
         </Link>
         <IconButton className={styles.menuToggle} onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? t('closeMenu') : t('openMenu')} aria-expanded={menuOpen}>
           {menuOpen ? '×' : '☰'}
         </IconButton>
         <Box component="nav" className={`${styles.nav} ${menuOpen ? styles.open : ''}`} aria-label={t('mainNavigation')}>
-          <Link href={bookingPage ? '/#about' : '#about'} onClick={closeMenu}>{t('nav.about')}</Link>
-          <Link href={bookingPage ? '/#services' : '#services'} onClick={closeMenu}>{t('nav.services')}</Link>
-          <Link href={bookingPage ? '/#approach' : '#approach'} onClick={closeMenu}>{t('nav.approach')}</Link>
-          <Link href={bookingPage ? '/#contact' : '#contact'} className={styles.cta} onClick={closeMenu}>{t('nav.contact')}</Link>
+          <Link href={subPage ? '/#about' : '#about'} onClick={closeMenu}>{t('nav.about')}</Link>
+          <Link href={subPage ? '/#services' : '#services'} onClick={closeMenu}>{t('nav.services')}</Link>
+          <Link href={subPage ? '/#approach' : '#approach'} onClick={closeMenu}>{t('nav.approach')}</Link>
+          <Link href="/colleagues" onClick={closeMenu}>{t('nav.colleagues')}</Link>
+          <Link href={subPage ? '/#contact' : '#contact'} className={styles.cta} onClick={closeMenu}>{t('nav.contact')}</Link>
           {BOOKING_ENABLED && <Link href="/booking" onClick={closeMenu}>{t('nav.book')}</Link>}
         </Box>
         <Button className={styles.languageButton} onClick={() => onLanguageChange(isHebrew ? 'en' : 'he')}>{isHebrew ? 'EN' : 'עב'}</Button>
