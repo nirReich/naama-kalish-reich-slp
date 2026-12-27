@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import en from '../../translations/en.json';
 import he from '../../translations/he.json';
@@ -59,12 +59,22 @@ describe('ColleaguesPage', () => {
     expect(screen.getByRole('link', { name: he.nav.about })).toHaveAttribute('href', '/#about');
   });
 
+  it('shows the phone, clinic address and map in the closing section', () => {
+    render(<ColleaguesPage />);
+    const contact = screen.getByRole('heading', { level: 2, name: `${he.colleagues.closing.title} ${he.colleagues.closing.titleAccent}` }).closest('section');
+
+    expect(contact).toHaveAttribute('id', 'contact');
+    expect(within(contact).getByRole('link', { name: '050-225-5125' })).toHaveAttribute('href', 'tel:+972502255125');
+    expect(within(contact).getByText(/רחוב סשה ארגוב 20/)).toBeInTheDocument();
+    expect(within(contact).getByTitle(/רחוב סשה ארגוב 20/)).toHaveAttribute('src', expect.stringContaining('output=embed'));
+  });
+
   it('sends visitors to the contact section when email is disabled', () => {
     flags.emailEnabled = false;
     window.history.replaceState(null, '', '/colleagues#contact-form');
     render(<ColleaguesPage />);
 
-    expect(screen.getByRole('link', { name: he.colleagues.primary })).toHaveAttribute('href', '/#contact');
+    expect(screen.getByRole('link', { name: he.colleagues.primary })).toHaveAttribute('href', '#contact');
     expect(screen.queryByRole('link', { name: he.colleagues.closing.button })).not.toBeInTheDocument();
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
