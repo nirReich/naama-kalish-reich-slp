@@ -1,3 +1,4 @@
+import { isEmailEnabled } from '../app/features';
 import site from '../config/site.json';
 
 export const TOPICS = {
@@ -30,6 +31,7 @@ function parse(body) {
 }
 
 async function handleContact(request, env) {
+  if (!isEmailEnabled) return reply(503);
   if (request.method !== 'POST') return reply(405);
   if (request.headers.get('origin') !== new URL(request.url).origin) return reply(403);
 

@@ -15,7 +15,9 @@ The appointment page is available at `/booking`. It reads availability from the 
 
 ## Contact form
 
-The form posts to `/api/contact`, handled by `worker/index.js`, which emails the clinic through the Cloudflare `send_email` binding in `wrangler.jsonc`. `next dev` does not serve this endpoint; to try it locally:
+`isEmailEnabled` in `app/features.js` turns email on or off. While it is `false`, the email icons are hidden, `/api/contact` answers 503 without sending, and the form opens WhatsApp with a prefilled message instead. The privacy policy describes whichever is active.
+
+When email is on, the form posts to `/api/contact`, handled by `worker/index.js`, which emails the clinic through the Cloudflare `send_email` binding in `wrangler.jsonc`. `next dev` does not serve this endpoint; to try it locally:
 
 ```sh
 npm run build

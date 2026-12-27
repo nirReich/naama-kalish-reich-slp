@@ -5,6 +5,8 @@ import i18n from '../../app/i18n';
 import en from '../../translations/en.json';
 import ContactDialog from './ContactDialog';
 
+vi.mock('../../app/features', async (importOriginal) => ({ ...(await importOriginal()), isEmailEnabled: true }));
+
 const t = i18n.getFixedT('en');
 const copy = en.contactForm;
 let fetchMock;

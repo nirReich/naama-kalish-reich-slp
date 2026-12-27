@@ -1,15 +1,25 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import i18n from '../../app/i18n';
 import he from '../../translations/he.json';
 import en from '../../translations/en.json';
 import SiteFooter from '../SiteFooter/SiteFooter';
 
+const flags = vi.hoisted(() => ({ emailEnabled: false }));
+
+vi.mock('../../app/features', async (importOriginal) => ({
+  ...(await importOriginal()),
+  get isEmailEnabled() {
+    return flags.emailEnabled;
+  },
+}));
+
 const t = i18n.getFixedT('en');
 const docs = ['accessibility', 'privacy', 'terms'];
 
 afterEach(() => {
+  flags.emailEnabled = false;
   window.history.replaceState(null, '', '/');
 });
 
@@ -25,6 +35,16 @@ describe('LegalDialog', () => {
       expect.arrayContaining(en.legal[doc].sections.map((section) => section.heading)),
     );
     expect(dialog.textContent).not.toContain('{{');
+  });
+
+  it.each([[true, 'email', 'whatsapp'], [false, 'whatsapp', 'email']])('describes how the form works (email enabled: %s)', async (enabled, shown, hidden) => {
+    flags.emailEnabled = enabled;
+    window.history.replaceState(null, '', '/#privacy');
+    render(<SiteFooter t={t} />);
+
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog).toHaveTextContent(en.legal.formDelivery[shown]);
+    expect(dialog).not.toHaveTextContent(en.legal.formDelivery[hidden]);
   });
 
   it('opens directly from a hash link', async () => {

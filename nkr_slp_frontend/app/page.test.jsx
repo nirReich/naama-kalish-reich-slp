@@ -1,12 +1,16 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import en from '../translations/en.json';
 import HomePage from './page';
 
-const flags = vi.hoisted(() => ({ bookingEnabled: false }));
+const flags = vi.hoisted(() => ({ bookingEnabled: false, emailEnabled: true }));
 
 vi.mock('./features', () => ({
   get BOOKING_ENABLED() {
     return flags.bookingEnabled;
+  },
+  get isEmailEnabled() {
+    return flags.emailEnabled;
   },
 }));
 
@@ -54,6 +58,31 @@ describe('HomePage booking flag', () => {
     expect(await screen.findByRole('link', { name: 'Let’s talk' })).toHaveAttribute('href', '/booking');
     expect(screen.getByRole('link', { name: 'Arrange an introductory conversation' })).toHaveAttribute('href', '/booking');
     expect(screen.getByRole('link', { name: 'Book a session' })).toHaveAttribute('href', '/booking');
+  });
+});
+
+describe('HomePage email flag', () => {
+  afterEach(() => {
+    flags.emailEnabled = true;
+  });
+
+  const hrefs = (container) => [...container.querySelectorAll('a')].map((link) => link.getAttribute('href'));
+
+  it.each([[true, 2], [false, 0]])('email enabled: %s keeps the form button and shows %i email links', async (enabled, count) => {
+    flags.emailEnabled = enabled;
+    const { container } = render(<HomePage />);
+    await screen.findByRole('link', { name: 'Skip to content' });
+
+    expect(hrefs(container)).toContain('#contact-form');
+    expect(hrefs(container).filter((href) => href?.startsWith('mailto:'))).toHaveLength(count);
+  });
+
+  it('prefills every WhatsApp link with the general message in the current language', async () => {
+    const { container } = render(<HomePage />);
+    await screen.findByRole('link', { name: 'Skip to content' });
+    const texts = hrefs(container).filter((href) => href?.startsWith('https://wa.me/')).map((href) => new URL(href).searchParams.get('text'));
+
+    expect(texts).toEqual(Array(3).fill(en.whatsapp.general));
   });
 });
 

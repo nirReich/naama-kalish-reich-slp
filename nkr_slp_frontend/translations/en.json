@@ -117,6 +117,18 @@
     "privacy": "I’ll only use your details to get back to you and coordinate care. They won’t be shared with others for advertising.",
     "privacyLink": "Privacy policy"
   },
+  "whatsapp": {
+    "general": "Hi Naama, I found you through your website and would like to arrange an introductory conversation.",
+    "colleagues": "Hi Naama, I came from the colleagues page on your website and would like to hear about consultations / training / workshops."
+  },
+  "whatsappForm": {
+    "greeting": "Hello, this is an inquiry from the website",
+    "intro": "Your details will open as a ready message in WhatsApp. It’s sent only once you press send there.",
+    "name": "Name",
+    "topic": "Topic",
+    "submit": "Continue to WhatsApp",
+    "noWhatsapp": "No WhatsApp? You can call me:"
+  },
   "colleagues": {
     "pageTitle": "Services for colleagues | Naama Kalish Reich, Speech-Language Pathologist",
     "title": "Think, learn,",
@@ -142,6 +154,10 @@
     "contactTitle": "Contact details",
     "phoneLabel": "Phone",
     "emailLabel": "Email",
+    "formDelivery": {
+      "email": "Contact form messages are sent through Cloudflare to our Gmail inbox and are not stored on the website itself.",
+      "whatsapp": "The contact form opens WhatsApp with a message made from the details you typed. Opening it passes those details to WhatsApp, subject to its privacy policy. They reach us only after you press send in WhatsApp, and are not stored on the website itself."
+    },
     "accessibility": {
       "title": "Accessibility statement",
       "updatedDate": "21 December 2026",
@@ -195,7 +211,7 @@
     },
     "privacy": {
       "title": "Privacy policy",
-      "updatedDate": "25 December 2026",
+      "updatedDate": "27 December 2026",
       "sections": [
         {
           "heading": "General",
@@ -214,7 +230,7 @@
           "heading": "Technical information and third-party services",
           "paragraphs": [
             "The servers hosting the website may record basic technical information, such as IP address, browser type and time of visit, in order to operate and secure the website.",
-            "Contact form messages are sent through Cloudflare to our Gmail inbox and are not stored on the website itself.",
+            "{{formDelivery}}",
             "The website loads fonts from Google Fonts and an embedded map from Google Maps. When these load, your browser sends your IP address and other technical details to Google, subject to Google's privacy policy.",
             "Links to Instagram, Facebook and WhatsApp lead to external services, whose use is subject to their own privacy policies."
           ]

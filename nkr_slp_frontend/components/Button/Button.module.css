@@ -6,4 +6,6 @@
 .solid:global(.MuiButton-root){min-height:48px;background:var(--clay);color:white;font-size:14px}
 .solid:global(.MuiButton-root):hover{background:#925b56}
 .solid:global(.Mui-disabled){background:#d9d0cc;color:#fff}
+.whatsapp:global(.MuiButton-root){gap:8px;min-height:48px;padding-inline:22px;background:#15803d;color:white;font-size:14px}
+.whatsapp:global(.MuiButton-root):hover{background:#116b33}
 .text:global(.MuiButton-root){color:var(--clay);font-size:13px;white-space:nowrap}

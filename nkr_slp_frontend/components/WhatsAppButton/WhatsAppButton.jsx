@@ -2,10 +2,10 @@
 
 import { useEffect, useState } from 'react';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import site from '../../config/site.json';
+import { whatsappUrl } from '../../app/whatsapp';
 import styles from './WhatsAppButton.module.css';
 
-export default function WhatsAppButton({ label, footerRef }) {
+export default function WhatsAppButton({ label, text, footerRef }) {
   const [footerVisible, setFooterVisible] = useState(false);
 
   useEffect(() => {
@@ -17,7 +17,7 @@ export default function WhatsAppButton({ label, footerRef }) {
 
   return (
     <a
-      href={`https://wa.me/${site.whatsapp}`}
+      href={whatsappUrl(text)}
       target="_blank"
       rel="noopener noreferrer"
       className={`${styles.button} ${footerVisible ? styles.hidden : ''}`}

@@ -3,6 +3,15 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import he from '../translations/he.json';
 import worker, { TOPICS } from './index';
 
+const flags = vi.hoisted(() => ({ emailEnabled: true }));
+
+vi.mock('../app/features', async (importOriginal) => ({
+  ...(await importOriginal()),
+  get isEmailEnabled() {
+    return flags.emailEnabled;
+  },
+}));
+
 const URL_BASE = 'https://naamakalish.com';
 const valid = { firstName: 'דנה', lastName: 'לוי', phone: '050-1234567', email: 'dana@example.com', topic: 'speech', message: 'אשמח לשיחה' };
 let env;
@@ -14,6 +23,7 @@ const post = (body, headers = {}) => worker.fetch(new Request(`${URL_BASE}/api/c
 }), env);
 
 beforeEach(() => {
+  flags.emailEnabled = true;
   vi.spyOn(console, 'error').mockImplementation(() => {});
   env = {
     ASSETS: { fetch: vi.fn(async () => new Response('asset')) },
@@ -77,6 +87,12 @@ describe('contact endpoint', () => {
     expect((await worker.fetch(new Request(`${URL_BASE}/api/contact`), env)).status).toBe(405);
     env.CONTACT_RATE_LIMITER.limit.mockResolvedValue({ success: false });
     expect((await post(valid)).status).toBe(429);
+    expect(env.CONTACT_EMAIL.send).not.toHaveBeenCalled();
+  });
+
+  it('refuses to send when email is disabled', async () => {
+    flags.emailEnabled = false;
+    expect((await post(valid)).status).toBe(503);
     expect(env.CONTACT_EMAIL.send).not.toHaveBeenCalled();
   });
 

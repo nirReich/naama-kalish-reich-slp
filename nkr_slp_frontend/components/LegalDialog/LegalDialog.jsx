@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Box, Dialog, DialogContent, DialogTitle, IconButton, Link, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
+import { isEmailEnabled } from '../../app/features';
 import site from '../../config/site.json';
 import styles from './LegalDialog.module.css';
 
@@ -30,7 +31,7 @@ export default function LegalDialog({ t }) {
     window.history.replaceState(null, '', window.location.pathname + window.location.search);
   };
 
-  const sections = doc ? t(`legal.${doc}.sections`, { returnObjects: true, ...contactValues }) : [];
+  const sections = doc ? t(`legal.${doc}.sections`, { returnObjects: true, ...contactValues, formDelivery: t(`legal.formDelivery.${isEmailEnabled ? 'email' : 'whatsapp'}`) }) : [];
 
   return (
     <Dialog open={Boolean(doc)} onClose={close} scroll="paper" maxWidth="md" fullWidth aria-labelledby="legal-dialog-title" className={styles.dialog}>

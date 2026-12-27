@@ -4,9 +4,11 @@ import { useEffect, useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import '../i18n';
+import { isEmailEnabled } from '../features';
 import useDocumentTitle from '../useDocumentTitle';
 import Button from '../../components/Button/Button';
 import ColleagueService from '../../components/ColleagueService/ColleagueService';
+import ContactDetails from '../../components/ContactDetails/ContactDetails';
 import Doodle from '../../components/Doodle/Doodle';
 import Header from '../../components/Header/Header';
 import SiteFooter from '../../components/SiteFooter/SiteFooter';
@@ -55,14 +57,14 @@ export default function ColleaguesPage() {
   return (
     <Box className={isHebrew ? 'site rtl' : 'site ltr'}>
       <a href="#main" className="skip-link">{t('skipToContent')}</a>
-      <Header language={language} onLanguageChange={changeLanguage} t={t} subPage />
+      <Header language={language} onLanguageChange={changeLanguage} t={t} subPage whatsappText={t('whatsapp.colleagues')} />
       <Box component="main" id="main">
         <Box component="section" className={styles.hero}>
           <Doodle name="squiggle" className={styles.heroDoodle} />
           <Typography component="h1" className={styles.title}>{t('colleagues.title')}{' '}<br /><em>{t('colleagues.titleAccent')}</em></Typography>
           <Box className={styles.intro}>
             <Typography className={styles.text}>{t('colleagues.description')}</Typography>
-            <Button href="#contact-form">{t('colleagues.primary')}</Button>
+            <Button href={isEmailEnabled ? '#contact-form' : '#contact'}>{t('colleagues.primary')}</Button>
           </Box>
         </Box>
         <Box className={styles.services}>
@@ -74,14 +76,17 @@ export default function ColleaguesPage() {
             photos={photos.map(({ altKey = 'photoAlt', ...photo }) => ({ ...photo, alt: t(`colleagues.services.${id}.${altKey}`) }))}
           />)}
         </Box>
-        <Box component="section" className={styles.closing}>
+        <Box component="section" id="contact" className={styles.closing}>
           <Doodle name="plane" className={styles.closingDoodle} />
-          <Typography component="h2" className={styles.title}>{t('colleagues.closing.title')}{' '}<em>{t('colleagues.closing.titleAccent')}</em></Typography>
-          <Typography className={styles.text}>{t('colleagues.closing.description')}</Typography>
-          <Button variant="blush" href="#contact-form">{t('colleagues.closing.button')}</Button>
+          <Box>
+            <Typography component="h2" className={styles.title}>{t('colleagues.closing.title')}{' '}<em>{t('colleagues.closing.titleAccent')}</em></Typography>
+            <Typography className={styles.text}>{t('colleagues.closing.description')}</Typography>
+            <Button variant="blush" href="#contact-form">{t('colleagues.closing.button')}</Button>
+          </Box>
+          <ContactDetails t={t} language={language} />
         </Box>
       </Box>
-      <SiteFooter t={t} contactTopic="colleagues" />
+      <SiteFooter t={t} contactTopic="colleagues" whatsappText={t('whatsapp.colleagues')} />
     </Box>
   );
 }
