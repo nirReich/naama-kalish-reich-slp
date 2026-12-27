@@ -57,7 +57,7 @@ export default function ColleaguesPage() {
   return (
     <Box className={isHebrew ? 'site rtl' : 'site ltr'}>
       <a href="#main" className="skip-link">{t('skipToContent')}</a>
-      <Header language={language} onLanguageChange={changeLanguage} t={t} subPage />
+      <Header language={language} onLanguageChange={changeLanguage} t={t} subPage whatsappText={t('whatsapp.colleagues')} />
       <Box component="main" id="main">
         <Box component="section" className={styles.hero}>
           <Doodle name="squiggle" className={styles.heroDoodle} />
@@ -81,12 +81,12 @@ export default function ColleaguesPage() {
           <Box>
             <Typography component="h2" className={styles.title}>{t('colleagues.closing.title')}{' '}<em>{t('colleagues.closing.titleAccent')}</em></Typography>
             <Typography className={styles.text}>{t('colleagues.closing.description')}</Typography>
-            {isEmailEnabled && <Button variant="blush" href="#contact-form">{t('colleagues.closing.button')}</Button>}
+            <Button variant="blush" href="#contact-form">{t('colleagues.closing.button')}</Button>
           </Box>
           <ContactDetails t={t} language={language} />
         </Box>
       </Box>
-      <SiteFooter t={t} contactTopic="colleagues" />
+      <SiteFooter t={t} contactTopic="colleagues" whatsappText={t('whatsapp.colleagues')} />
     </Box>
   );
 }

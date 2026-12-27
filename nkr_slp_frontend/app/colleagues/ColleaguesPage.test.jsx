@@ -69,14 +69,19 @@ describe('ColleaguesPage', () => {
     expect(within(contact).getByTitle(/רחוב סשה ארגוב 20/)).toHaveAttribute('src', expect.stringContaining('output=embed'));
   });
 
-  it('sends visitors to the contact section when email is disabled', () => {
+  it('prefills every WhatsApp link with the colleagues message', () => {
+    const { container } = render(<ColleaguesPage />);
+    const texts = [...container.querySelectorAll('a[href^="https://wa.me/"]')].map((link) => new URL(link.href).searchParams.get('text'));
+
+    expect(texts).toEqual(Array(3).fill(he.whatsapp.colleagues));
+  });
+
+  it('scrolls to the contact details and keeps the form when email is disabled', () => {
     flags.emailEnabled = false;
-    window.history.replaceState(null, '', '/colleagues#contact-form');
     render(<ColleaguesPage />);
 
     expect(screen.getByRole('link', { name: he.colleagues.primary })).toHaveAttribute('href', '#contact');
-    expect(screen.queryByRole('link', { name: he.colleagues.closing.button })).not.toBeInTheDocument();
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: he.colleagues.closing.button })).toHaveAttribute('href', '#contact-form');
   });
 
   it('opens the form on the colleagues topic', async () => {

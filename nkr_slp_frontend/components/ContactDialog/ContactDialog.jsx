@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react';
 import { Alert, Box, Dialog, DialogContent, DialogTitle, IconButton, Link, Typography } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import DOMPurify from 'dompurify';
+import { isEmailEnabled } from '../../app/features';
 import Button from '../Button/Button';
+import WhatsAppForm from './WhatsAppForm';
 import styles from './ContactDialog.module.css';
 
 const HASH = '#contact-form';
@@ -65,7 +67,8 @@ export default function ContactDialog({ t, defaultTopic = 'intro' }) {
         <IconButton onClick={close} aria-label={t('contactForm.close')} className={styles.close}><CloseIcon /></IconButton>
       </DialogTitle>
       <DialogContent dividers className={styles.content}>
-        {status === 'sent' ? (
+        {!isEmailEnabled && <WhatsAppForm t={t} topics={TOPICS} defaultTopic={defaultTopic} />}
+        {isEmailEnabled && (status === 'sent' ? (
           <Box role="status" className={styles.success}>
             <Typography component="h3" className={styles.successTitle}>{t('contactForm.successTitle')}</Typography>
             <Typography className={styles.text}>{t('contactForm.successMessage')}</Typography>
@@ -109,7 +112,7 @@ export default function ContactDialog({ t, defaultTopic = 'intro' }) {
               <Link href="/#privacy" target="_blank" className={styles.link}>{t('contactForm.privacyLink')}</Link>
             </Typography>
           </form>
-        )}
+        ))}
       </DialogContent>
     </Dialog>
   );

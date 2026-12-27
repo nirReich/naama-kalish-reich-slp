@@ -1,5 +1,6 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import en from '../translations/en.json';
 import HomePage from './page';
 
 const flags = vi.hoisted(() => ({ bookingEnabled: false, emailEnabled: true }));
@@ -63,28 +64,25 @@ describe('HomePage booking flag', () => {
 describe('HomePage email flag', () => {
   afterEach(() => {
     flags.emailEnabled = true;
-    window.history.replaceState(null, '', '/');
   });
 
-  const emailHrefs = (container) => [...container.querySelectorAll('a')]
-    .map((link) => link.getAttribute('href'))
-    .filter((href) => href === '#contact-form' || href?.startsWith('mailto:'));
+  const hrefs = (container) => [...container.querySelectorAll('a')].map((link) => link.getAttribute('href'));
 
-  it('offers the form and the email links when enabled', async () => {
+  it.each([[true, 2], [false, 0]])('email enabled: %s keeps the form button and shows %i email links', async (enabled, count) => {
+    flags.emailEnabled = enabled;
     const { container } = render(<HomePage />);
     await screen.findByRole('link', { name: 'Skip to content' });
 
-    expect(emailHrefs(container)).toEqual(expect.arrayContaining(['#contact-form', 'mailto:kalishn@gmail.com']));
+    expect(hrefs(container)).toContain('#contact-form');
+    expect(hrefs(container).filter((href) => href?.startsWith('mailto:'))).toHaveLength(count);
   });
 
-  it('removes them when disabled', async () => {
-    flags.emailEnabled = false;
-    window.history.replaceState(null, '', '/#contact-form');
+  it('prefills every WhatsApp link with the general message in the current language', async () => {
     const { container } = render(<HomePage />);
     await screen.findByRole('link', { name: 'Skip to content' });
+    const texts = hrefs(container).filter((href) => href?.startsWith('https://wa.me/')).map((href) => new URL(href).searchParams.get('text'));
 
-    expect(emailHrefs(container)).toEqual([]);
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(texts).toEqual(Array(3).fill(en.whatsapp.general));
   });
 });
 

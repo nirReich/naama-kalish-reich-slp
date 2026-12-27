@@ -6,7 +6,7 @@ import { BOOKING_ENABLED } from '../../app/features';
 import SocialLinks from '../SocialLinks/SocialLinks';
 import styles from './Header.module.css';
 
-export default function Header({ language, onLanguageChange, t, subPage = false }) {
+export default function Header({ language, onLanguageChange, t, subPage = false, whatsappText = t('whatsapp.general') }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
   const toggleRef = useRef(null);
@@ -41,7 +41,7 @@ export default function Header({ language, onLanguageChange, t, subPage = false 
           {BOOKING_ENABLED && <Link href="/booking" onClick={closeMenu}>{t('nav.book')}</Link>}
         </Box>
         <Button className={styles.languageButton} onClick={() => onLanguageChange(isHebrew ? 'en' : 'he')}>{isHebrew ? 'EN' : 'עב'}</Button>
-        <Box className={styles.social}><SocialLinks label={t('socialLinks')} /></Box>
+        <Box className={styles.social}><SocialLinks label={t('socialLinks')} whatsappText={whatsappText} /></Box>
       </Toolbar>
     </AppBar>
   );
