@@ -3,6 +3,7 @@ import FacebookIcon from '@mui/icons-material/FacebookRounded';
 import GoogleIcon from '@mui/icons-material/Google';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import { isEmailEnabled } from '../../app/features';
 import site from '../../config/site.json';
 import GmailIcon from './GmailIcon';
 import styles from './SocialLinks.module.css';
@@ -12,13 +13,15 @@ const socialLinks = [
   { label: 'WhatsApp', href: `https://wa.me/${site.whatsapp}`, Icon: WhatsAppIcon, className: styles.whatsapp, external: true },
   { label: 'Facebook', href: site.social.facebook, Icon: FacebookIcon, className: styles.facebook, external: true },
   { label: 'Google', href: site.social.google, Icon: GoogleIcon, className: styles.google, external: true },
-  { label: 'Email', href: `mailto:${site.email}`, Icon: GmailIcon },
+  { label: 'Email', href: `mailto:${site.email}`, Icon: GmailIcon, email: true },
 ];
 
 export default function SocialLinks({ label }) {
+  const visibleLinks = socialLinks.filter(({ email }) => isEmailEnabled || !email);
+
   return (
     <Box component="nav" className={styles.bar} aria-label={label}>
-      {socialLinks.map(({ label, href, Icon, className = '', external }) => (
+      {visibleLinks.map(({ label, href, Icon, className = '', external }) => (
         <IconButton
           key={label}
           component="a"

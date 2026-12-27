@@ -1,12 +1,22 @@
 import { existsSync } from 'node:fs';
 import { cleanup, render, screen, waitFor } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import en from '../../translations/en.json';
 import he from '../../translations/he.json';
 import i18n from '../i18n';
 import ColleaguesPage from './ColleaguesPage';
 
+const flags = vi.hoisted(() => ({ emailEnabled: true }));
+
+vi.mock('../features', async (importOriginal) => ({
+  ...(await importOriginal()),
+  get isEmailEnabled() {
+    return flags.emailEnabled;
+  },
+}));
+
 afterEach(async () => {
+  flags.emailEnabled = true;
   cleanup();
   window.localStorage.clear();
   window.history.replaceState(null, '', '/');
@@ -47,6 +57,16 @@ describe('ColleaguesPage', () => {
     expect(screen.getByRole('link', { name: he.colleagues.primary })).toHaveAttribute('href', '#contact-form');
     expect(screen.getByRole('link', { name: he.colleagues.closing.button })).toHaveAttribute('href', '#contact-form');
     expect(screen.getByRole('link', { name: he.nav.about })).toHaveAttribute('href', '/#about');
+  });
+
+  it('sends visitors to the contact section when email is disabled', () => {
+    flags.emailEnabled = false;
+    window.history.replaceState(null, '', '/colleagues#contact-form');
+    render(<ColleaguesPage />);
+
+    expect(screen.getByRole('link', { name: he.colleagues.primary })).toHaveAttribute('href', '/#contact');
+    expect(screen.queryByRole('link', { name: he.colleagues.closing.button })).not.toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('opens the form on the colleagues topic', async () => {

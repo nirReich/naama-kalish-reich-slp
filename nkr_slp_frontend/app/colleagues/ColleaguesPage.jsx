@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import '../i18n';
+import { isEmailEnabled } from '../features';
 import useDocumentTitle from '../useDocumentTitle';
 import Button from '../../components/Button/Button';
 import ColleagueService from '../../components/ColleagueService/ColleagueService';
@@ -62,7 +63,7 @@ export default function ColleaguesPage() {
           <Typography component="h1" className={styles.title}>{t('colleagues.title')}{' '}<br /><em>{t('colleagues.titleAccent')}</em></Typography>
           <Box className={styles.intro}>
             <Typography className={styles.text}>{t('colleagues.description')}</Typography>
-            <Button href="#contact-form">{t('colleagues.primary')}</Button>
+            <Button href={isEmailEnabled ? '#contact-form' : '/#contact'}>{t('colleagues.primary')}</Button>
           </Box>
         </Box>
         <Box className={styles.services}>
@@ -78,7 +79,7 @@ export default function ColleaguesPage() {
           <Doodle name="plane" className={styles.closingDoodle} />
           <Typography component="h2" className={styles.title}>{t('colleagues.closing.title')}{' '}<em>{t('colleagues.closing.titleAccent')}</em></Typography>
           <Typography className={styles.text}>{t('colleagues.closing.description')}</Typography>
-          <Button variant="blush" href="#contact-form">{t('colleagues.closing.button')}</Button>
+          {isEmailEnabled && <Button variant="blush" href="#contact-form">{t('colleagues.closing.button')}</Button>}
         </Box>
       </Box>
       <SiteFooter t={t} contactTopic="colleagues" />

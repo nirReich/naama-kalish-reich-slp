@@ -2,11 +2,14 @@ import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import HomePage from './page';
 
-const flags = vi.hoisted(() => ({ bookingEnabled: false }));
+const flags = vi.hoisted(() => ({ bookingEnabled: false, emailEnabled: true }));
 
 vi.mock('./features', () => ({
   get BOOKING_ENABLED() {
     return flags.bookingEnabled;
+  },
+  get isEmailEnabled() {
+    return flags.emailEnabled;
   },
 }));
 
@@ -54,6 +57,34 @@ describe('HomePage booking flag', () => {
     expect(await screen.findByRole('link', { name: 'Let’s talk' })).toHaveAttribute('href', '/booking');
     expect(screen.getByRole('link', { name: 'Arrange an introductory conversation' })).toHaveAttribute('href', '/booking');
     expect(screen.getByRole('link', { name: 'Book a session' })).toHaveAttribute('href', '/booking');
+  });
+});
+
+describe('HomePage email flag', () => {
+  afterEach(() => {
+    flags.emailEnabled = true;
+    window.history.replaceState(null, '', '/');
+  });
+
+  const emailHrefs = (container) => [...container.querySelectorAll('a')]
+    .map((link) => link.getAttribute('href'))
+    .filter((href) => href === '#contact-form' || href?.startsWith('mailto:'));
+
+  it('offers the form and the email links when enabled', async () => {
+    const { container } = render(<HomePage />);
+    await screen.findByRole('link', { name: 'Skip to content' });
+
+    expect(emailHrefs(container)).toEqual(expect.arrayContaining(['#contact-form', 'mailto:kalishn@gmail.com']));
+  });
+
+  it('removes them when disabled', async () => {
+    flags.emailEnabled = false;
+    window.history.replaceState(null, '', '/#contact-form');
+    const { container } = render(<HomePage />);
+    await screen.findByRole('link', { name: 'Skip to content' });
+
+    expect(emailHrefs(container)).toEqual([]);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 });
 

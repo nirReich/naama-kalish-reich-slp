@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import { Box, Link } from '@mui/material';
+import { isEmailEnabled } from '../../app/features';
 import SocialLinks from '../SocialLinks/SocialLinks';
 import ContactDialog from '../ContactDialog/ContactDialog';
 import LegalDialog, { LEGAL_DOCS } from '../LegalDialog/LegalDialog';
@@ -24,7 +25,7 @@ export default function SiteFooter({ t, contactTopic }) {
       <WhatsAppButton label={t('whatsappButton')} footerRef={footerRef} />
       <DeveloperBadge />
       <LegalDialog t={t} />
-      <ContactDialog t={t} defaultTopic={contactTopic} />
+      {isEmailEnabled && <ContactDialog t={t} defaultTopic={contactTopic} />}
     </Box>
   );
 }
