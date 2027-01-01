@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import he from '../translations/he.json';
-import worker, { TOPICS } from './index';
+import worker, { REFERRALS, TOPICS } from './index';
 
 const flags = vi.hoisted(() => ({ emailEnabled: true }));
 
@@ -43,8 +43,22 @@ describe('contact endpoint', () => {
   });
 
   it('names the colleagues topic in the email', async () => {
-    expect((await post({ ...valid, topic: 'colleagues' })).status).toBe(200);
-    expect(env.CONTACT_EMAIL.send.mock.calls[0][0].text).toContain('נושא: שירותים לעמיתים');
+    expect((await post({ ...valid, topic: 'colleaguesLecture' })).status).toBe(200);
+    expect(env.CONTACT_EMAIL.send.mock.calls[0][0].text).toContain('נושא: לעמיתים - תיאום הרצאה');
+  });
+
+  it('includes the age and referral in the email', async () => {
+    expect((await post({ ...valid, age: '4.5', referral: 'doctor' })).status).toBe(200);
+    const { text } = env.CONTACT_EMAIL.send.mock.calls[0][0];
+    expect(text).toContain('גיל: 4.5');
+    expect(text).toContain('איך הגיעו: הפניה מרופא/ה');
+  });
+
+  it('accepts a submission without an age or referral', async () => {
+    expect((await post({ ...valid, age: '', referral: '' })).status).toBe(200);
+    const { text } = env.CONTACT_EMAIL.send.mock.calls[0][0];
+    expect(text).toContain('גיל: לא נמסר');
+    expect(text).toContain('איך הגיעו: לא נמסר');
   });
 
   it('emails the override address when one is set', async () => {
@@ -68,6 +82,9 @@ describe('contact endpoint', () => {
     ['bad phone', { ...valid, phone: 'call me' }],
     ['bad email', { ...valid, email: 'nope' }],
     ['unknown topic', { ...valid, topic: 'toString' }],
+    ['missing topic', { ...valid, topic: '' }],
+    ['unknown referral', { ...valid, referral: 'toString' }],
+    ['long age', { ...valid, age: 'x'.repeat(31) }],
     ['missing message', { ...valid, message: '' }],
     ['long message', { ...valid, message: 'x'.repeat(2001) }],
     ['null', null],
@@ -105,7 +122,8 @@ describe('contact endpoint', () => {
     expect(await (await worker.fetch(new Request(`${URL_BASE}/missing`), env)).text()).toBe('asset');
   });
 
-  it('offers the same topics as the form', () => {
-    expect(Object.keys(TOPICS)).toEqual(Object.keys(he.contactForm.topics));
+  it('offers the same topics and referral sources as the form', () => {
+    expect(TOPICS).toEqual(he.contactForm.topics);
+    expect(REFERRALS).toEqual(he.contactForm.referrals);
   });
 });

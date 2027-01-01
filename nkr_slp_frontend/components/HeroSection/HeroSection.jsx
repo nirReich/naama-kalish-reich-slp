@@ -1,4 +1,5 @@
 import { Box, Typography } from '@mui/material';
+import FavoriteBorderIcon from '@mui/icons-material/FavoriteBorder';
 import { BOOKING_ENABLED } from '../../app/features';
 import Button from '../Button/Button';
 import Doodle from '../Doodle/Doodle';
@@ -16,9 +17,8 @@ export default function HeroSection({ t }) {
         </Box>
       </Box>
       <Box className={styles.visual}>
-        <Box className={styles.portrait}><img src="/assets/naama-portrait.webp" alt={t('hero.portraitAlt')} /></Box>
-        <Box className={styles.stamp}><span>{t('hero.stampTop')}</span><span className={styles.stampStar}>✳</span><span>{t('hero.stampBottom')}</span></Box>
-        <Box className={styles.caption}>{t('hero.captionLine1')}{' '}<br />{t('hero.captionLine2')}</Box>
+        <img src="/assets/naama-cutout.webp" alt={t('hero.portraitAlt')} width={692} height={882} className={styles.portrait} />
+        <Box className={styles.stamp}><span>{t('hero.stampTop')}</span><FavoriteBorderIcon className={styles.stampIcon} /><span>{t('hero.stampBottom')}</span></Box>
       </Box>
     </Box>
   );

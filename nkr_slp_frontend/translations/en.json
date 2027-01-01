@@ -15,10 +15,8 @@
     "description": "I’m here to listen, understand what’s on your mind, and support you or your child step by step, with patience, professional care, and a pace that feels right for you.",
     "primary": "Let’s talk",
     "portraitAlt": "Naama Kalish Reich",
-    "stampTop": "Listening",
-    "stampBottom": "Growing",
-    "captionLine1": "Progress begins",
-    "captionLine2": "with trust."
+    "stampTop": "Progress begins",
+    "stampBottom": "with trust"
   },
   "sections": { "about": "About", "services": "Areas of care", "approach": "My approach", "contact": "Get in touch" },
   "about": {
@@ -98,13 +96,24 @@
     "optional": "(optional)",
     "topic": "How can I help?",
     "topics": {
-      "intro": "Introductory conversation",
-      "language": "Language & communication",
+      "language": "Language & communication for toddlers",
       "speech": "Speech & articulation",
-      "voice": "Voice",
+      "voice": "Voice disorders",
       "oral": "Oral functions",
-      "colleagues": "Services for colleagues",
+      "feeding": "Feeding consultation",
+      "colleaguesTraining": "For colleagues - arranging training",
+      "colleaguesLecture": "For colleagues - arranging a lecture",
+      "colleaguesWorkshops": "For colleagues - arranging workshops",
       "other": "Something else"
+    },
+    "age": "Age",
+    "referral": "How did you find me?",
+    "referrals": {
+      "doctor": "Doctor referral",
+      "friend": "Friend recommendation",
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "google": "Google"
     },
     "message": "Message",
     "messagePlaceholder": "Tell me briefly how I can help. There’s no need to include medical information here, we’ll talk it through.",
@@ -124,7 +133,7 @@
   "whatsappForm": {
     "greeting": "Hello, this is an inquiry from the website",
     "intro": "Your details will open as a ready message in WhatsApp. It’s sent only once you press send there.",
-    "name": "Name",
+    "name": "Full name",
     "topic": "Topic",
     "submit": "Continue to WhatsApp",
     "noWhatsapp": "No WhatsApp? You can call me:"
@@ -137,7 +146,7 @@
     "primary": "Let’s talk",
     "services": {
       "training": { "title": "Training", "description": "Professional guidance for speech-language pathologists, students, and those starting out: thinking together about cases, treatment goals, and questions that come up at work.", "photoAlt": "Naama smiling in front of a presentation at a study day", "tablePhotoAlt": "Naama smiling behind a table of bottles, cups, and spoons, in front of a slide", "slidePhotoAlt": "Naama presenting feeding and drinking tools for infants and children beside a slide" },
-      "consultation": { "title": "Consultations", "description": "Paid professional consultations for speech-language pathologists and therapists from other fields, focused on a case or question from your work.", "photoAlt": "Naama smiling in a light shirt, in front of a wall with flower paintings" },
+      "consultation": { "title": "Consultations", "description": "Paid professional consultations for speech-language pathologists and therapists from other fields, focused on a case or question from your work.", "photoAlt": "Naama smiling, with glasses and curly hair, in a pink top" },
       "workshops": { "title": "Workshops & peer learning", "description": "Group sessions for professionals, on a topic we choose together and adapt to the group’s needs. We also learn from one another: sharing knowledge, questions, and dilemmas from our work, and thinking them through together.", "photoAlt": "A group of professionals sitting in a circle and listening to Naama" }
     },
     "closing": { "title": "Let’s think", "titleAccent": "together", "description": "Tell me what interests you or what you’d like to consult about, and I’ll get back to you. If you’re writing about a case, please leave out any details that identify a client.", "button": "Leave your details" }
