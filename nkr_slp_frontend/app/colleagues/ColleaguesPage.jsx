@@ -15,7 +15,7 @@ import SiteFooter from '../../components/SiteFooter/SiteFooter';
 import styles from './ColleaguesPage.module.css';
 
 const SERVICES = [
-  { id: 'consultation', doodle: 'speech', photos: [{ src: '/assets/colleagues-consultation.webp', position: 'center 70%', ratio: '1 / 1' }] },
+  { id: 'consultation', doodle: 'speech', photos: [{ src: '/assets/colleagues-consultation.webp', position: 'center 22%', ratio: '1 / 1', tilt: '-3deg' }] },
   {
     id: 'training',
     doodle: 'waves',

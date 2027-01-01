@@ -15,7 +15,7 @@ export default function ColleagueService({ title, description, doodle, photos })
         <Typography component="h2" className={styles.title}>{title}</Typography>
         <Typography className={styles.description}>{description}</Typography>
       </Box>
-      <Box className={`${styles.photo} ${photos.length > 1 ? styles.collage : ''}`} style={{ aspectRatio: photos.length === 1 ? photos[0].ratio : undefined }}>
+      <Box className={`${styles.photo} ${photos.length > 1 ? styles.collage : ''}`} style={photos.length === 1 ? { aspectRatio: photos[0].ratio, rotate: photos[0].tilt } : undefined}>
         {photos.map(({ src, alt, position }) => (
           <Box key={src} className={styles.frame}><img src={src} alt={alt} loading="lazy" style={{ objectPosition: position }} /></Box>
         ))}
