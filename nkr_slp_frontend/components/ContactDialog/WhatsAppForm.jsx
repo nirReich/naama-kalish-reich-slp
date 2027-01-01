@@ -3,16 +3,19 @@ import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { whatsappUrl } from '../../app/whatsapp';
 import site from '../../config/site.json';
 import Button from '../Button/Button';
+import InquiryFields from './InquiryFields';
 import styles from './ContactDialog.module.css';
 
-export default function WhatsAppForm({ t, topics, defaultTopic }) {
+export default function WhatsAppForm({ t, defaultTopic }) {
   const submit = (event) => {
     event.preventDefault();
-    const { name, topic, message } = Object.fromEntries(new FormData(event.currentTarget));
+    const { name, age, topic, referral, message } = Object.fromEntries(new FormData(event.currentTarget));
     const text = [
       t('whatsappForm.greeting'),
       `${t('whatsappForm.name')}: ${name.trim()}`,
+      ...(age.trim() ? [`${t('contactForm.age')}: ${age.trim()}`] : []),
       `${t('whatsappForm.topic')}: ${t(`contactForm.topics.${topic}`)}`,
+      ...(referral ? [`${t('contactForm.referral')}: ${t(`contactForm.referrals.${referral}`)}`] : []),
       message.trim(),
     ].join('\n');
     window.open(whatsappUrl(text), '_blank', 'noopener,noreferrer');
@@ -25,12 +28,7 @@ export default function WhatsAppForm({ t, topics, defaultTopic }) {
         <span>{t('whatsappForm.name')}</span>
         <input name="name" required maxLength={120} pattern=".*\S.*" autoComplete="name" />
       </label>
-      <label className={`${styles.field} ${styles.wide}`}>
-        <span>{t('contactForm.topic')}</span>
-        <select name="topic" defaultValue={defaultTopic}>
-          {topics.map((topic) => <option key={topic} value={topic}>{t(`contactForm.topics.${topic}`)}</option>)}
-        </select>
-      </label>
+      <InquiryFields t={t} defaultTopic={defaultTopic} />
       <label className={`${styles.field} ${styles.wide}`}>
         <span>{t('contactForm.message')}</span>
         <textarea name="message" required maxLength={500} rows={4} placeholder={t('contactForm.messagePlaceholder')} />

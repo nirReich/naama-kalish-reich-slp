@@ -21,6 +21,20 @@ describe('HeroSection', () => {
     expect(heading.querySelector('img')).toHaveAttribute('src', '/assets/nkr-logo-text-transparent.webp');
   });
 
+  it('shows the cutout portrait', () => {
+    render(<HeroSection t={t} />);
+
+    expect(screen.getByRole('img', { name: t('hero.portraitAlt') })).toHaveAttribute('src', '/assets/naama-cutout.webp');
+  });
+
+  it('shows the trust message once, in the circle', () => {
+    const { container } = render(<HeroSection t={i18n.getFixedT('he')} />);
+
+    expect(container).toHaveTextContent('ההתקדמות מתחילהבקשר של אמון');
+    expect(screen.getByTestId('FavoriteBorderIcon')).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getAllByText(/התקדמות מתחילה/)).toHaveLength(1);
+  });
+
   it('shows the logo text, then the description, then the contact button', () => {
     render(<HeroSection t={t} />);
     const description = screen.getByText(t('hero.description'));

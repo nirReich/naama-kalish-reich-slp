@@ -20,6 +20,12 @@ describe('ColleagueService', () => {
     expect(screen.getByRole('img', { name: 'A tall photo' }).parentElement.parentElement).toHaveStyle({ aspectRatio: '6 / 7' });
   });
 
+  it('tilts a photo when asked', () => {
+    render(<ColleagueService title="Consultations" description="One to one" doodle="waves" photos={[{ src: '/tilted.webp', alt: 'A tilted photo', tilt: '-3deg' }]} />);
+
+    expect(screen.getByRole('img', { name: 'A tilted photo' }).parentElement.parentElement).toHaveStyle({ rotate: '-3deg' });
+  });
+
   it('shows several photos together', () => {
     render(<ColleagueService title="Training" description="Guidance" doodle="waves" photos={[{ src: '/a.webp', alt: 'First' }, { src: '/b.webp', alt: 'Second' }]} />);
 
