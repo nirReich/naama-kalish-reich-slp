@@ -27,7 +27,9 @@ async function fillAndSubmit(user, message = 'Hello') {
   await user.type(await screen.findByLabelText(copy.firstName), 'Dana');
   await user.type(screen.getByLabelText(copy.lastName), 'Levi');
   await user.type(screen.getByLabelText(copy.phone), '050-1234567');
+  await user.type(screen.getByLabelText(`${copy.age} ${copy.optional}`), '4.5');
   await user.selectOptions(screen.getByLabelText(copy.topic), 'voice');
+  await user.selectOptions(screen.getByLabelText(`${copy.referral} ${copy.optional}`), 'doctor');
   await user.type(screen.getByLabelText(copy.message), message);
   await user.click(screen.getByRole('button', { name: copy.submit }));
 }
@@ -39,13 +41,13 @@ describe('ContactDialog', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('starts on the introductory topic unless told otherwise', async () => {
+  it('starts on the other topic unless told otherwise', async () => {
     const { unmount } = render(<ContactDialog t={t} />);
-    expect(await screen.findByLabelText(copy.topic)).toHaveValue('intro');
+    expect(await screen.findByLabelText(copy.topic)).toHaveValue('other');
     unmount();
 
-    render(<ContactDialog t={t} defaultTopic="colleagues" />);
-    expect(await screen.findByLabelText(copy.topic)).toHaveValue('colleagues');
+    render(<ContactDialog t={t} defaultTopic="colleaguesTraining" />);
+    expect(await screen.findByLabelText(copy.topic)).toHaveValue('colleaguesTraining');
   });
 
   it('sends the form and confirms', async () => {
@@ -55,7 +57,7 @@ describe('ContactDialog', () => {
     expect(await screen.findByText(copy.successTitle)).toBeInTheDocument();
     expect(fetchMock.mock.calls[0][0]).toBe('/api/contact');
     expect(JSON.parse(fetchMock.mock.calls[0][1].body)).toEqual({
-      firstName: 'Dana', lastName: 'Levi', phone: '050-1234567', email: '', topic: 'voice', message: 'Hello', website: '',
+      firstName: 'Dana', lastName: 'Levi', phone: '050-1234567', email: '', age: '4.5', topic: 'voice', referral: 'doctor', message: 'Hello', website: '',
     });
   });
 

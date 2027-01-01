@@ -98,13 +98,24 @@
     "optional": "(optional)",
     "topic": "How can I help?",
     "topics": {
-      "intro": "Introductory conversation",
-      "language": "Language & communication",
+      "language": "Language & communication for toddlers",
       "speech": "Speech & articulation",
-      "voice": "Voice",
+      "voice": "Voice disorders",
       "oral": "Oral functions",
-      "colleagues": "Services for colleagues",
+      "feeding": "Feeding consultation",
+      "colleaguesTraining": "For colleagues - arranging training",
+      "colleaguesLecture": "For colleagues - arranging a lecture",
+      "colleaguesWorkshops": "For colleagues - arranging workshops",
       "other": "Something else"
+    },
+    "age": "Age",
+    "referral": "How did you find me?",
+    "referrals": {
+      "doctor": "Doctor referral",
+      "friend": "Friend recommendation",
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "google": "Google"
     },
     "message": "Message",
     "messagePlaceholder": "Tell me briefly how I can help. There’s no need to include medical information here, we’ll talk it through.",
@@ -124,7 +135,7 @@
   "whatsappForm": {
     "greeting": "Hello, this is an inquiry from the website",
     "intro": "Your details will open as a ready message in WhatsApp. It’s sent only once you press send there.",
-    "name": "Name",
+    "name": "Full name",
     "topic": "Topic",
     "submit": "Continue to WhatsApp",
     "noWhatsapp": "No WhatsApp? You can call me:"

@@ -6,15 +6,15 @@ import CloseIcon from '@mui/icons-material/Close';
 import DOMPurify from 'dompurify';
 import { isEmailEnabled } from '../../app/features';
 import Button from '../Button/Button';
+import InquiryFields from './InquiryFields';
 import WhatsAppForm from './WhatsAppForm';
 import styles from './ContactDialog.module.css';
 
 const HASH = '#contact-form';
-const TOPICS = ['intro', 'language', 'speech', 'voice', 'oral', 'colleagues', 'other'];
 
 const toPlainText = (value) => DOMPurify.sanitize(value, { ALLOWED_TAGS: [], RETURN_DOM: true }).textContent;
 
-export default function ContactDialog({ t, defaultTopic = 'intro' }) {
+export default function ContactDialog({ t, defaultTopic = 'other' }) {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState('idle');
 
@@ -67,7 +67,7 @@ export default function ContactDialog({ t, defaultTopic = 'intro' }) {
         <IconButton onClick={close} aria-label={t('contactForm.close')} className={styles.close}><CloseIcon /></IconButton>
       </DialogTitle>
       <DialogContent dividers className={styles.content}>
-        {!isEmailEnabled && <WhatsAppForm t={t} topics={TOPICS} defaultTopic={defaultTopic} />}
+        {!isEmailEnabled && <WhatsAppForm t={t} defaultTopic={defaultTopic} />}
         {isEmailEnabled && (status === 'sent' ? (
           <Box role="status" className={styles.success}>
             <Typography component="h3" className={styles.successTitle}>{t('contactForm.successTitle')}</Typography>
@@ -92,12 +92,7 @@ export default function ContactDialog({ t, defaultTopic = 'intro' }) {
               <span>{t('contactForm.email')} <small>{t('contactForm.optional')}</small></span>
               <input name="email" type="email" dir="ltr" maxLength={254} autoComplete="email" />
             </label>
-            <label className={`${styles.field} ${styles.wide}`}>
-              <span>{t('contactForm.topic')}</span>
-              <select name="topic" defaultValue={defaultTopic}>
-                {TOPICS.map((topic) => <option key={topic} value={topic}>{t(`contactForm.topics.${topic}`)}</option>)}
-              </select>
-            </label>
+            <InquiryFields t={t} defaultTopic={defaultTopic} />
             <label className={`${styles.field} ${styles.wide}`}>
               <span>{t('contactForm.message')}</span>
               <textarea name="message" required maxLength={2000} rows={4} placeholder={t('contactForm.messagePlaceholder')} />

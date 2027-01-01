@@ -86,7 +86,7 @@ export default function ColleaguesPage() {
           <ContactDetails t={t} language={language} />
         </Box>
       </Box>
-      <SiteFooter t={t} contactTopic="colleagues" whatsappText={t('whatsapp.colleagues')} />
+      <SiteFooter t={t} contactTopic="colleaguesTraining" whatsappText={t('whatsapp.colleagues')} />
     </Box>
   );
 }

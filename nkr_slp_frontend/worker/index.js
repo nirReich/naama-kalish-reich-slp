@@ -2,16 +2,26 @@ import { isEmailEnabled } from '../app/features';
 import site from '../config/site.json';
 
 export const TOPICS = {
-  intro: 'שיחת היכרות',
-  language: 'שפה ותקשורת',
+  language: 'שפה ותקשורת לקטנטנים',
   speech: 'דיבור והיגוי',
-  voice: 'קול',
+  voice: 'הפרעות קול',
   oral: 'תפקודי פה',
-  colleagues: 'שירותים לעמיתים',
+  feeding: 'ייעוץ אכילה',
+  colleaguesTraining: 'לעמיתים - תיאום הדרכה',
+  colleaguesLecture: 'לעמיתים - תיאום הרצאה',
+  colleaguesWorkshops: 'לעמיתים - תיאום סדנאות',
   other: 'נושא אחר',
 };
 
-const LIMITS = { firstName: 60, lastName: 60, phone: 20, email: 254, message: 2000 };
+export const REFERRALS = {
+  doctor: 'הפניה מרופא/ה',
+  friend: 'המלצה מחברים',
+  instagram: 'אינסטגרם',
+  facebook: 'פייסבוק',
+  google: 'גוגל',
+};
+
+const LIMITS = { firstName: 60, lastName: 60, phone: 20, email: 254, age: 30, referral: 20, message: 2000 };
 const MAX_BODY_LENGTH = 20000;
 const PHONE = /^[0-9 +()-]{9,20}$/;
 const EMAIL = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/;
@@ -26,8 +36,9 @@ function parse(body) {
     && values.firstName && values.lastName && values.message
     && PHONE.test(values.phone)
     && (!values.email || EMAIL.test(values.email))
+    && (!values.referral || Object.hasOwn(REFERRALS, values.referral))
     && Object.hasOwn(TOPICS, body.topic);
-  return valid ? { ...values, topic: TOPICS[body.topic] } : null;
+  return valid ? { ...values, topic: TOPICS[body.topic], referral: REFERRALS[values.referral] } : null;
 }
 
 async function handleContact(request, env) {
@@ -63,7 +74,9 @@ async function handleContact(request, env) {
         `שם: ${name}`,
         `טלפון: ${contact.phone}`,
         `מייל: ${contact.email || 'לא נמסר'}`,
+        `גיל: ${contact.age || 'לא נמסר'}`,
         `נושא: ${contact.topic}`,
+        `איך הגיעו: ${contact.referral ?? 'לא נמסר'}`,
         '',
         contact.message,
       ].join('\n'),

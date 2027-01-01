@@ -84,10 +84,10 @@ describe('ColleaguesPage', () => {
     expect(screen.getByRole('link', { name: he.colleagues.closing.button })).toHaveAttribute('href', '#contact-form');
   });
 
-  it('opens the form on the colleagues topic', async () => {
+  it('opens the form on a colleagues topic', async () => {
     window.history.replaceState(null, '', '/colleagues#contact-form');
     render(<ColleaguesPage />);
 
-    expect(await screen.findByLabelText(he.contactForm.topic)).toHaveValue('colleagues');
+    expect(await screen.findByLabelText(he.contactForm.topic)).toHaveValue('colleaguesTraining');
   });
 });
