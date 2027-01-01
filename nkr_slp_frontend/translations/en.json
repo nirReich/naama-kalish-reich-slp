@@ -15,10 +15,8 @@
     "description": "I’m here to listen, understand what’s on your mind, and support you or your child step by step, with patience, professional care, and a pace that feels right for you.",
     "primary": "Let’s talk",
     "portraitAlt": "Naama Kalish Reich",
-    "stampTop": "Listening",
-    "stampBottom": "Growing",
-    "captionLine1": "Progress begins",
-    "captionLine2": "with trust."
+    "stampTop": "Progress begins",
+    "stampBottom": "with trust"
   },
   "sections": { "about": "About", "services": "Areas of care", "approach": "My approach", "contact": "Get in touch" },
   "about": {
